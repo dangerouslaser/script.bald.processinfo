@@ -130,7 +130,7 @@ class FpsDropWatch(threading.Thread):
     """Read, count and publish until ``stop`` is called."""
 
     def __init__(self) -> None:
-        super().__init__(name="TinyPPI-fps", daemon=True)
+        super().__init__(name="BaldPI-fps", daemon=True)
         self._stopping = threading.Event()
         self._tally = FrameTally()
         # The title being counted, and what the property holds (None: not

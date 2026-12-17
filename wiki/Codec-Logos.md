@@ -1,6 +1,6 @@
 # Codec Logos
 
-TinyPPI can show the **video (HDR) format** and the **audio format** of the
+BaldPI can show the **video (HDR) format** and the **audio format** of the
 playing title as a stack of logos directly on the picture, on a rounded panel
 whose colors, size and position are all configurable. The logos are
 re-resolved live: switch the audio track and the audio logo changes with it.
@@ -17,7 +17,7 @@ below (position, size, order, colors):
 |---|---|---|---|
 | **On playback start** | **Show codec logos on playback start** | Off | For **Display duration** seconds (1–30, default 8) after a video starts. |
 | **Video OSD** | **Show codec logos in the video OSD** | Off | Whenever the on-screen playback controls are visible. |
-| **TinyPPI overlay** | **Show codec logos in the TinyPPI overlay** | Off | While the TinyPPI overlay is open (not the VS10 dialog or the metadata view). |
+| **BaldPI overlay** | **Show codec logos in the BaldPI overlay** | Off | While the BaldPI overlay is open (not the VS10 dialog or the metadata view). |
 
 The logos are drawn as image controls inside Kodi's fullscreen video window
 itself, not as a dialog on top of it, so the remote keeps controlling playback
@@ -84,7 +84,7 @@ are kept when the size changes, and the panel never touches the screen edge.
 
 Logo images are scaled down to their exact on-screen size once (a box filter
 in premultiplied alpha, which looks noticeably cleaner than Kodi's own
-resampling) and cached in `addon_data/script.tinyppi/scaled_images/`. The cache
+resampling) and cached in `addon_data/script.bald.processinfo/scaled_images/`. The cache
 survives restarts and updates and is tidied automatically.
 
 ---

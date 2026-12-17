@@ -1,10 +1,10 @@
 <p align="center">
-  <img width="900" alt="TinyPPI" src="https://raw.githubusercontent.com/CE-Repo/script.tinyppi/main/fanart.png" />
+  <img width="900" alt="BaldPI" src="https://raw.githubusercontent.com/CE-Repo/script.tinyppi/main/fanart.png" />
 </p>
 
-# TinyPPI Wiki
+# BaldPI Wiki
 
-**TinyPPI** (`script.tinyppi`) is a Kodi add-on for **CoreELEC** that shows
+**BaldPI** (`script.bald.processinfo`) is a Kodi add-on for **CoreELEC** that shows
 detailed, live playback information in its own overlay window while a video
 plays. It reads what the player, the Amlogic video driver and the stream's own
 side data report — video, audio, HDR10, HDR10+, HLG and **Dolby Vision**
@@ -25,7 +25,7 @@ network.
 
 | Feature | What it does | Page |
 |---|---|---|
-| **TinyPPI overlay** | Live player-process information over fullscreen video: display mode, resolution, pixel format, bit depth, aspect ratio, decoder, VS10 conversion, bitrate, media source, audio codec and layout, languages, CPU, temperature, memory, caches, HDR10 static metadata and Dolby Vision metadata | [The TinyPPI Overlay](The-TinyPPI-Overlay) |
+| **BaldPI overlay** | Live player-process information over fullscreen video: display mode, resolution, pixel format, bit depth, aspect ratio, decoder, VS10 conversion, bitrate, media source, audio codec and layout, languages, CPU, temperature, memory, caches, HDR10 static metadata and Dolby Vision metadata | [The BaldPI Overlay](The-BaldPI-Overlay) |
 | **Dolby Vision metadata view** | A live debug list of every block the Dolby Vision side data carries — configuration record, RPU header, composer, L1 to L255, static SEIs, HDR10+ | [Dolby Vision Metadata View](Dolby-Vision-Metadata-View) |
 | **VS10 dialog** | Switch the Amlogic VS10 engine's output (original, SDR, HDR10, Dolby Vision) for the playing title, in one of three dialog layouts | [VS10 Output Modes](VS10-Output-Modes) |
 | **Codec logos** | Video/HDR and audio format logos stacked on the picture on playback start, in the video OSD or alongside the overlay | [Codec Logos](Codec-Logos) |
@@ -40,7 +40,7 @@ network.
 
 - **New here?** → [Installation](Installation), then [Getting Started](Getting-Started).
 - **Want a remote button for it?** → [Launching and Keymaps](Launching-and-Keymaps).
-- **What does a row in the overlay mean?** → [The TinyPPI Overlay](The-TinyPPI-Overlay).
+- **What does a row in the overlay mean?** → [The BaldPI Overlay](The-BaldPI-Overlay).
 - **Looking for one particular setting?** → [Settings Reference](Settings-Reference).
 - **Something does not work?** → [Troubleshooting](Troubleshooting) and the [FAQ](FAQ).
 - **Want to automate it or build on it?** → [Dashboard HTTP API](Dashboard-HTTP-API),
@@ -55,7 +55,7 @@ network.
 1. [Installation](Installation)
 2. [Getting Started](Getting-Started)
 3. [Launching and Keymaps](Launching-and-Keymaps)
-4. [The TinyPPI Overlay](The-TinyPPI-Overlay)
+4. [The BaldPI Overlay](The-BaldPI-Overlay)
 5. [Dolby Vision Metadata View](Dolby-Vision-Metadata-View)
 6. [VS10 Output Modes](VS10-Output-Modes)
 7. [Codec Logos](Codec-Logos)

@@ -376,7 +376,7 @@ def test_a_build_that_cannot_capture_is_found_out_once(canary, monkeypatch):
     xbmc.CONDITIONS["Player.HasVideo"] = True
     scanner = BarScanner()
     scanner._scan()
-    assert info_lines() == ["TinyPPI [bars]: this Kodi build cannot capture the video; "
+    assert info_lines() == ["BaldPI [bars]: this Kodi build cannot capture the video; "
                             "the aspect ratio is shown as Kodi reports it"]
     monkeypatch.setattr(xbmc, "RenderCapture", lambda: pytest.fail("captured again"))
     scanner._scan()
@@ -395,7 +395,7 @@ def test_missing_frames_back_the_scanner_off(canary):
         scan(scanner)
     assert info_lines() == []
     scan(scanner)                                           # one too many in a row
-    assert info_lines() == ["TinyPPI [bars]: no frames from the video capture; "
+    assert info_lines() == ["BaldPI [bars]: no frames from the video capture; "
                             "trying again every 60 s"]
     assert bars() == "0 | 0 | 280 | 280"                    # the last reading stands
     scan(scanner)
@@ -425,7 +425,7 @@ def test_the_thread_clears_stale_bars_and_stops(canary, monkeypatch):
     monkeypatch.setattr(scanner._framing, "follow", lambda: followed.append(bars()))
     xbmcgui.Window(10000).setProperty(PROP_WIDEST_ASPECT, "2.39")
     seen, capable = [], []
-    xbmcgui.Window(10000).setProperty("TinyPPI.CanMeasure", "1")            # an earlier session
+    xbmcgui.Window(10000).setProperty("BaldPI.CanMeasure", "1")            # an earlier session
     scans = scanner._scan
 
     def stop_after_three():
@@ -460,6 +460,6 @@ def test_a_failing_pass_is_logged_once_and_the_thread_goes_on(monkeypatch):
     monkeypatch.setattr(scanner, "_scan", broken)
     scanner.run()
     assert [line for level, line in xbmc.LOG if level == xbmc.LOGWARNING] == [
-        "TinyPPI [bars]: measuring failed: add-on being updated",
-        "TinyPPI [bars]: measuring failed: no window",
+        "BaldPI [bars]: measuring failed: add-on being updated",
+        "BaldPI [bars]: measuring failed: no window",
     ]

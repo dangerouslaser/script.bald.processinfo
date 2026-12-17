@@ -8,16 +8,16 @@
    titles it leads on to, and its ratings and awards as shields.
 
    Nothing here asks for a mount point, so it is there on every page.
-   js/live-panels.js hands these out through TinyPPI.panels (facts, cast,
+   js/live-panels.js hands these out through BaldPI.panels (facts, cast,
    related, shields, ratingGroups), and asks ratingBadges itself whether a
    snapshot says anything a details page could show; js/marking.js draws the
    page.  The styling is in live-panels.css.
 
-   Loaded after core.js, whose strings (TinyPPI.T) the shields read, and
+   Loaded after core.js, whose strings (BaldPI.T) the shields read, and
    before js/live-panels.js.
 =========================================================================== */
 
-window.TinyPPIDetails = (function () {
+window.BaldPIDetails = (function () {
 
   /* How far, in pixels, a mouse may move on a row of cards and still click. */
   const DRAG_SLOP = 5;
@@ -569,7 +569,7 @@ window.TinyPPIDetails = (function () {
 
   /* A library title's ratings, as shields. */
   function shields(media) {
-    return shieldNodes(ratingBadges(media, TinyPPI.T));
+    return shieldNodes(ratingBadges(media, BaldPI.T));
   }
 
   /* Every award the title won and was nominated for, counted, as OMDb has
@@ -589,7 +589,7 @@ window.TinyPPIDetails = (function () {
      the awards stand for their count alone where none of the big ones is
      among them. */
   function ratingGroups(media) {
-    const T = TinyPPI.T;
+    const T = BaldPI.T;
     const badges = ratingBadges(media, T);
     const awards = badges.filter((badge) => badge.kind === "award" || badge.kind === "nominee");
     const ratings = badges.filter((badge) => badge.kind !== "award" && badge.kind !== "nominee");

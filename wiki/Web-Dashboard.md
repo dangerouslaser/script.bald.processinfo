@@ -1,6 +1,6 @@
 # Web Dashboard
 
-TinyPPI can serve everything the overlay shows to a **browser on your phone,
+BaldPI can serve everything the overlay shows to a **browser on your phone,
 tablet or laptop**, so the readings can be followed while the picture on the
 TV stays untouched. On top of the readings the dashboard has a live luminance
 chart, an event history, a remote, VS10 switching, and the film and series
@@ -98,7 +98,7 @@ switched off is not on the bar even when it has something to show.
 - A page that is on the Metadata tab when the Dolby Vision title ends goes back
   to Live.
 - The tab bar shows icons only; each key names its tab on hover and to screen
-  readers. Like the TinyPPI app's bar, it steps out of the way after three
+  readers. Like the BaldPI app's bar, it steps out of the way after three
   seconds without interaction and returns with the next touch, scroll, key or
   pointer movement.
 - The top bar carries the name, the version and the **connection light**
@@ -117,7 +117,7 @@ name** is on), elapsed time, progress and the time the title **ends at**.
 **Overview** — what the title is about, who made it and how it is rated (see
 [below](#overview)).
 
-**Format badges** — the same badges the TinyPPI app draws under the title:
+**Format badges** — the same badges the BaldPI app draws under the title:
 
 - a picture row: resolution, HDR format with the Dolby Vision profile and
   layer, a conversion such as `DV → HDR10`, IMAX;
@@ -131,7 +131,7 @@ HDR static metadata, Dolby Vision, Metadata and System. A reading that just
 moved is highlighted the same way the overlay highlights it.
 
 **Player** — the remote, on a card of its own under the overview as in the
-TinyPPI app (see [below](#the-remote)).
+BaldPI app (see [below](#the-remote)).
 
 With nothing playing the tab says *"Nothing is playing — Start a video on the
 box and everything it carries appears here."*
@@ -160,7 +160,7 @@ else — a **live TV** broadcast, a file the library does not know, or a box tha
 hands out no details — it shows what the snapshot says of what is playing: the
 plot from the EPG or the file's tags, the ratings, and who made it and is in it,
 each of the cast with who they played. Where the snapshot says nothing of it
-either, there is no card. The TinyPPI app follows the same rule. The card is
+either, there is no card. The BaldPI app follows the same rule. The card is
 named for what plays: *About the film*, *About the episode*, or for a live
 channel *About the programme*.
 
@@ -192,7 +192,7 @@ tooltip (*IMDb*, *Trakt*, *FSK*, *IMDb Top 250* …). A screen reader hears each
 shield in full (*"IMDb 8.5"*).
 
 The services' marks are their own logos, the age ratings, Metacritic's users,
-Roger Ebert and the Top 250 simplified marks drawn for TinyPPI (see
+Roger Ebert and the Top 250 simplified marks drawn for BaldPI (see
 [License and Credits](License-and-Credits)). The ratings are read from the
 library once per title, and only while a page is open. Without a plot, the
 card shows the credits and the ratings alone; with none of them it is left
@@ -280,7 +280,7 @@ until it is changed) or while the day's limit is spent. Episodes always show
 the library's: MDBList rates shows, not episodes.
 
 **A rating missing?** Kodi's log has a line for every film MDBList is asked
-for — `TinyPPI [web]: MDBList rated imdb tt0816692: imdb, tmdb, tomatoes, …` —
+for — `BaldPI [web]: MDBList rated imdb tt0816692: imdb, tmdb, tomatoes, …` —
 naming the houses it rated the film by and, after *no rating from*, those it
 listed without one. A film MDBList could not be asked for, or answered with an
 error, is logged as a warning.
@@ -317,7 +317,7 @@ its first answer can take up to a minute; the card shows the ratings it has
 meanwhile.
 
 Kodi's log has a line for every film WhatsOn is asked for —
-`TinyPPI [web]: WhatsOn rated imdb tt0133093: tomatoes (certified), popcorn` —
+`BaldPI [web]: WhatsOn rated imdb tt0133093: tomatoes (certified), popcorn` —
 or says it does not know the film, could not be reached or answered with an
 error.
 
@@ -543,7 +543,7 @@ its details the same way.
   in its place. Names and roles are centred together between the picture's
   lower edge and the card's bottom. Cards stretch to the same height within
   a row; their height follows the text rather than a fixed pixel value.
-  Names and roles can wrap. The TinyPPI app uses the same arrangement.
+  Names and roles can wrap. The BaldPI app uses the same arrangement.
 - **Where it leads on to** (with the **TMDb API key**): a film's **series**,
   under the series' name, as a row of posters in release order — the film
   itself marked, each film the library holds as the library has it, and the
@@ -571,7 +571,7 @@ its details the same way.
 
 ## Arranging the cards and the tabs
 
-As in the TinyPPI app, the cards on the Live, Metadata, Films, Series and
+As in the BaldPI app, the cards on the Live, Metadata, Films, Series and
 History tabs can be **moved and taken off**:
 
 - **Long-press** a card's heading — or **right-click** it — and the tab turns
@@ -604,7 +604,7 @@ folded; its heading unfolds it), in two rows:
 Under them, the **fine adjustments**: the **audio offset** (lip sync, in steps
 of 50 ms within ±10 s) and the **subtitle offset** (in Kodi's 100 ms steps,
 shown while subtitles are on). The two adjustments stand side by side when
-there is room and stack on a narrow card. The TinyPPI app follows the same
+there is room and stack on a narrow card. The BaldPI app follows the same
 rule, allowing more room when the device's text size is enlarged.
 A tap on an offset's value puts it back to 0. Kodi has no JSON-RPC method for
 the subtitle offset, so it is moved with the same key presses a remote sends,
@@ -707,7 +707,7 @@ A key with nothing to copy is dimmed.
 ## Themes
 
 Three themes, all dark — this is watched in the room the projector is in.
-The page is drawn in the **TinyPPI app's** design: its dark palette, cards one
+The page is drawn in the **BaldPI app's** design: its dark palette, cards one
 step up from the page with a hairline round them and 20 px corners, pill-shaped
 chips and buttons, tool keys with 12 px corners on the card's raised ground,
 headings with the accent tick, small centred captions over the keys, Material

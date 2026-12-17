@@ -45,7 +45,7 @@ _log = channel("web")
 _URL = "https://whatson-api.onrender.com/?{provider}Id={ident}&item_type=movie"
 # Added to the address for a reader who gave a key.
 _KEYED = "&api_key={key}"
-_AGENT = "script.tinyppi (Kodi add-on)"
+_AGENT = "script.bald.processinfo (Kodi add-on)"
 # The service sleeps on a free host and takes up to a minute to wake.
 _TIMEOUT = 60.0
 # A film's answer is a few kilobytes.
@@ -182,7 +182,7 @@ def fetch(provider: str, ident: str, key: str = "") -> tuple[Scores, float]:
 
 def _in_background(work: Callable[[], None]) -> None:
     """Run *work* on a thread of its own, which does not hold up Kodi's exit."""
-    threading.Thread(target=work, name="TinyPPI WhatsOn", daemon=True).start()
+    threading.Thread(target=work, name="BaldPI WhatsOn", daemon=True).start()
 
 
 class Lookup:

@@ -28,7 +28,7 @@
 /* global el, HIDEABLE_TABS, hiddenTabs, setTabHidden, T */
 /* exported arrangeCards, cardsStrings, moveCard */
 
-const CARDS_KEY = "tinyppi.cards";
+const CARDS_KEY = "baldpi.cards";
 
 /* Where each tab's cards are, as the grids that lay them out.  The live tab
    has two: the cards under what is playing, and the readings beside them; a

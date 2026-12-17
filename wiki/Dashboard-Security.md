@@ -39,7 +39,7 @@ And always:
 - **Generate a new token** replaces it immediately. Every browser holding the
   old token is asked for the new one.
 - **The token never appears in an address**, where it would end up in browser
-  histories and logs. The page sends it in the `X-TinyPPI-Token` request
+  histories and logs. The page sends it in the `X-BaldPI-Token` request
   header. For the live stream and the pictures, which a browser cannot send
   a header with, the page trades the token for a **read session cookie**
   (`POST /api/session`): `HttpOnly`, so no script can read it, and
@@ -111,7 +111,7 @@ is turned away for **ten minutes** — the right token included. It gets
 *429 Too Many Requests* with a `Retry-After` header, and the log records:
 
 ```
-TinyPPI [web]: 192.168.1.57 presented 10 wrong tokens; turning it away for 10 minutes
+BaldPI [web]: 192.168.1.57 presented 10 wrong tokens; turning it away for 10 minutes
 ```
 
 - Only **different** wrong tokens count. A page still holding a token that has
@@ -224,7 +224,7 @@ film title) has nowhere to run.
 
 ## License note
 
-TinyPPI is licensed under the AGPL. If you modify TinyPPI and let other people
+BaldPI is licensed under the AGPL. If you modify BaldPI and let other people
 reach your modified dashboard over a network, section 13 of the AGPL requires
 you to offer them the source of your modified version. See
 [License and Credits](License-and-Credits).

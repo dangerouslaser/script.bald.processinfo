@@ -65,7 +65,7 @@ def _read(path: str, key: str, deadline: float) -> Json:
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError
-    headers = {"Accept": "application/json", "User-Agent": "script.tinyppi (Kodi add-on)"}
+    headers = {"Accept": "application/json", "User-Agent": "script.bald.processinfo (Kodi add-on)"}
     if re.fullmatch(r"[a-fA-F0-9]{32}", key):
         path += ("&" if "?" in path else "?") + urlencode({"api_key": key})
     else:

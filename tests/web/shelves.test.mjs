@@ -171,7 +171,7 @@ test("the film wall offers every order, and each puts titles without the value l
 test("each order runs either way, a press turning it, and is kept", async (t) => {
   const view = await open(t);
   const way = view.$("filmTools").querySelector(".shelfway");
-  const kept = () => view.window.localStorage.getItem("tinyppi.order.films");
+  const kept = () => view.window.localStorage.getItem("baldpi.order.films");
   assert.equal(way.textContent, "\u2191 Ascending");
   assert.equal(way.getAttribute("aria-label"), "Ascending");
   // A new order starts its own way round: the newest first.
@@ -190,8 +190,8 @@ test("each order runs either way, a press turning it, and is kept", async (t) =>
 });
 
 test("a kept order is the wall's on the next visit, and one it does not offer is not", async (t) => {
-  const view = await open(t, { stored: { "tinyppi.order.films": "rating:down",
-                                          "tinyppi.order.series": "runtime" } });
+  const view = await open(t, { stored: { "baldpi.order.films": "rating:down",
+                                          "baldpi.order.series": "runtime" } });
   assert.equal(pick(view, "filmTools", "sort").value, "rating");
   assert.deepEqual(order(view, "filmGrid"), ["Alien", "Brazil", "Dune", "Cube", "Eraserhead"]);
   assert.equal(pick(view, "seriesTools", "sort").value, "title");
@@ -439,7 +439,7 @@ test("on the adaptive theme the details wear their own title's colour, not what 
   const dialog = view.$("detailsDialog");
   const asked = [];
   let answer = [200, 40, 40];
-  view.window.TinyPPICover.accent = (url, image) => {
+  view.window.BaldPICover.accent = (url, image) => {
     asked.push([url, image.id]);
     return Promise.resolve(answer);
   };
@@ -466,7 +466,7 @@ test("on the adaptive theme the details wear their own title's colour, not what 
   dialog.dispatchEvent(new view.window.Event("close"));
   // One whose picture moved on before the answer came is not painted.
   answer = [1, 2, 3];
-  view.window.TinyPPICover.accent = (url, image) => {
+  view.window.BaldPICover.accent = (url, image) => {
     image.setAttribute("src", "/elsewhere");
     return Promise.resolve(answer);
   };
@@ -479,14 +479,14 @@ test("on the adaptive theme the details wear their own title's colour, not what 
   // A title with no picture at all asks nothing, and nor does a page
   // without the tint.
   asked.length = 0;
-  view.window.TinyPPICover.accent = () => { asked.push(1); return Promise.resolve(answer); };
+  view.window.BaldPICover.accent = () => { asked.push(1); return Promise.resolve(answer); };
   view.routes["/api/details"] = [200, { kind: "tvshow", id: 7, title: "Andor" }];
   [...view.$("seriesGrid").children][0].dispatchEvent(new view.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
   await settle();
   await show();
   dialog.close();
   dialog.dispatchEvent(new view.window.Event("close"));
-  delete view.window.TinyPPICover;
+  delete view.window.BaldPICover;
   view.routes["/api/details"] = [200, { kind: "movie", id: 1, title: "Alien", poster: "p1" }];
   [...view.$("filmGrid").children][0].dispatchEvent(new view.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
   await settle();
@@ -498,7 +498,7 @@ test("on the adaptive theme the details wear their own title's colour, not what 
 
 test("the overview opens the playing title's details, with nothing to play on them", async (t) => {
   const view = await open(t);
-  view.window.TinyPPI.openDetails({ kind: "movie", id: 1, title: "Alien" });
+  view.window.BaldPI.openDetails({ kind: "movie", id: 1, title: "Alien" });
   await settle();
   assert.ok(view.requests.some((request) => request.url === "/api/details?movieid=1"));
   assert.ok(view.$("detailsDialog").open);

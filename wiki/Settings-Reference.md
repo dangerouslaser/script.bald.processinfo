@@ -1,7 +1,7 @@
 # Settings Reference
 
-Every setting of TinyPPI, by category, with its **ID** (as stored in
-`addon_data/script.tinyppi/settings.xml`), its **default** and what it does.
+Every setting of BaldPI, by category, with its **ID** (as stored in
+`addon_data/script.bald.processinfo/settings.xml`), its **default** and what it does.
 The labels are the English ones; the settings dialog is also available in
 Arabic, German, Hungarian and Simplified Chinese.
 
@@ -18,7 +18,7 @@ comes with a **Transparency** (opacity) slider from 0 % to 100 %.
 ## Contents
 
 1. [General](#general)
-2. [TinyPPI overlay](#tinyppi-overlay)
+2. [BaldPI overlay](#baldpi-overlay)
 3. [DV metadata](#dv-metadata)
 4. [Codec logos](#codec-logos)
 5. [VS10 dialog](#vs10-dialog)
@@ -33,35 +33,35 @@ Launch behaviour, overlay content and position.
 
 | Setting | ID | Default | Values | Description |
 |---|---|---|---|---|
-| **Launch mode** | `launch_mode` | TinyPPI | `0` TinyPPI<br>`1` VS10 dialog | Choose what opens when the add-on is launched. |
-| **Auto-hide** | `auto_hide` | 0 | 0 – 30 | Automatically hides the TinyPPI overlay after the selected time (in seconds). 0 = off. Does not apply to the VS10 dialog. |
-| **Show file name** | `filename` | Off | On / Off | Show the currently playing file name in TinyPPI. |
+| **Launch mode** | `launch_mode` | BaldPI | `0` BaldPI<br>`1` VS10 dialog | Choose what opens when the add-on is launched. |
+| **Auto-hide** | `auto_hide` | 0 | 0 – 30 | Automatically hides the BaldPI overlay after the selected time (in seconds). 0 = off. Does not apply to the VS10 dialog. |
+| **Show file name** | `filename` | Off | On / Off | Show the currently playing file name in BaldPI. |
 | **Show L5 offsets icon** | `show_l5_icon` | On | On / Off | Show the L5 offsets icon (lrtb) next to the L5 values. |
 | **Measure the aspect ratio from the picture** | `measure_aspect_ratio` | On | On / Off | For canary builds: finds the black bars in the picture itself and shows the aspect ratio inside them, live, also where Dolby Vision L5 metadata is present. The L5 row is not affected. Needs a CoreELEC build that can capture the video; on other builds nothing changes. A dark scene keeps the last confirmed value. |
 | **Brightness unit** | `unit_type` | cd/m² | `0` cd/m²<br>`1` nits<br>`2` Hidden | Choose the unit shown for the L6 brightness values. |
 | **Horizontal offset (SDR only)** | `offset_x` | 0 % | 0 – 100 % | Shifts the overlay to the right from its default position. 100% is the maximum shift that keeps the content on screen. |
 | **Vertical offset** | `offset_y` | 0 % | 0 – 100 % | Shifts the overlay upwards from its default position. 100% is the maximum shift that keeps the content on screen. |
-| **Move with the arrow keys** | `nudge_position` | Off | On / Off | Lets the arrow keys on the remote move the TinyPPI overlay around the screen while it is open. The move is not saved: the next launch starts from the position configured above. |
+| **Move with the arrow keys** | `nudge_position` | Off | On / Off | Lets the arrow keys on the remote move the BaldPI overlay around the screen while it is open. The move is not saved: the next launch starts from the position configured above. |
 | **Keep the HDR/DV area when converting to SDR** | `keep_area_on_sdr` | On | On / Off | Keeps the HDR static-metadata and Dolby Vision panels on screen while VS10 converts the source to SDR. Turn off to draw the overlay in its SDR layout instead. |
 | **Keep the Dolby Vision area when converting to HDR10** | `keep_dv_area_on_hdr10` | On | On / Off | Keeps the Dolby Vision panels on screen while VS10 converts a Dolby Vision source to HDR10. Turn off to show the HDR static-metadata panel instead. |
 
 Notes:
 
 - **Launch mode** only decides what a launch *without* arguments opens.
-  `RunScript(script.tinyppi,overlay)` and `…,dialog` always open their view.
+  `RunScript(script.bald.processinfo,overlay)` and `…,dialog` always open their view.
 - **Brightness unit** affects every luminance row (HDR10, RPU / L6, L1);
   *Hidden* removes the units — including the `12-bit` after PQ codes — so all
   rows show a unit or none do.
 - **Measure the aspect ratio from the picture** is described under
-  [Measured aspect ratio](The-TinyPPI-Overlay#measured-aspect-ratio). It
+  [Measured aspect ratio](The-BaldPI-Overlay#measured-aspect-ratio). It
   captures a small frame ten times a second during playback, also while the
   overlay is closed. It is on by default.
 - The **offsets** are explained on
-  [The TinyPPI Overlay](The-TinyPPI-Overlay#position).
+  [The BaldPI Overlay](The-BaldPI-Overlay#position).
 
 ---
 
-## TinyPPI overlay
+## BaldPI overlay
 
 The colors of the overlay. The category also holds the **Changed values**
 highlight duration:
@@ -92,7 +92,7 @@ highlight duration:
 | **FEL tag** | `fel_color` | Forest | `fel_opacity` | 100 % | Color of the FEL enhancement-layer tag in the input. |
 | **MEL tag** | `mel_color` | Tangerine | `mel_opacity` | 100 % | Color of the MEL enhancement-layer tag in the input. |
 
-See [The TinyPPI Overlay](The-TinyPPI-Overlay#highlighted-values) for what
+See [The BaldPI Overlay](The-BaldPI-Overlay#highlighted-values) for what
 "changed values" covers.
 
 ---
@@ -103,7 +103,7 @@ The on-screen [Dolby Vision metadata view](Dolby-Vision-Metadata-View).
 
 | Setting | ID | Default | Values | Description |
 |---|---|---|---|---|
-| **Dolby Vision metadata view** | `dv_metadata_view` | On | On / Off | Lets OK open the Dolby Vision metadata view while the TinyPPI overlay is up and a Dolby Vision source is playing. It lists every block the stream's side data carries — the configuration record, the RPU from its header through L11, the trim passes and the static SEIs. OK opens the section under the cursor in a window of its own, Back returns to the TinyPPI overlay. On any other source OK does nothing. |
+| **Dolby Vision metadata view** | `dv_metadata_view` | On | On / Off | Lets OK open the Dolby Vision metadata view while the BaldPI overlay is up and a Dolby Vision source is playing. It lists every block the stream's side data carries — the configuration record, the RPU from its header through L11, the trim passes and the static SEIs. OK opens the section under the cursor in a window of its own, Back returns to the BaldPI overlay. On any other source OK does nothing. |
 | **Highlight duration** | `metadata_changed_duration` | 750 | 100 – 3000, step 50 | How long a reading that just changed stays in the highlight color, in milliseconds. The readings behind it are still read ten times a second whatever this is set to, so no change is missed; at 100 the highlight lasts a single refresh, which is too brief to follow. |
 
 | Element | Color setting ID | Default color | Opacity setting ID | Default opacity | Description |
@@ -148,18 +148,18 @@ situations:
 | **Horizontal offset** | `splash_osd_offset_x` | 0 % | 0 – 100 % | Moves the logos from the left edge (0%) to the right edge (100%) of the screen. *(visible when `splash_show_on_osd` = `true`)* |
 | **Vertical offset** | `splash_osd_offset_y` | 0 % | 0 – 100 % | Moves the logos from the top edge (0%) to the bottom edge (100%) of the screen. *(visible when `splash_show_on_osd` = `true`)* |
 | **Size (%)** | `splash_osd_scale` | 100 | 80 – 130 | Scales the format logos. 100% is the default size; lower values shrink them, higher values enlarge them. The horizontal and vertical offset are kept. *(visible when `splash_show_on_osd` = `true`)* |
-| **Show codec logos in the TinyPPI overlay** | `splash_show_on_tinyppi` | Off | On / Off | Also shows the format logos while the TinyPPI info overlay is open. |
-| **Show video codec logo** | `splash_tinyppi_show_video` | On | On / Off | Includes the HDR/video format logo in the stack. Turn it off to show the audio format logo on its own. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Show audio codec logo** | `splash_tinyppi_show_audio` | On | On / Off | Includes the audio format logo in the stack. Turn it off to show the HDR/video format logo on its own. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Logo order** | `splash_tinyppi_order` | Video on top, audio below | `0` Video on top, audio below<br>`1` Audio on top, video below | Which of the two logos sits on top of the stack. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Dolby Vision pill position** | `splash_tinyppi_pill_position` | Bottom edge | `0` Bottom edge<br>`1` Top edge | Which edge of the logo panel the Dolby Vision layer pill sits on. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Horizontal offset** | `splash_tinyppi_offset_x` | 0 % | 0 – 100 % | Moves the logos from the left edge (0%) to the right edge (100%) of the screen. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Vertical offset** | `splash_tinyppi_offset_y` | 0 % | 0 – 100 % | Moves the logos from the top edge (0%) to the bottom edge (100%) of the screen. *(visible when `splash_show_on_tinyppi` = `true`)* |
-| **Size (%)** | `splash_tinyppi_scale` | 100 | 80 – 130 | Scales the format logos. 100% is the default size; lower values shrink them, higher values enlarge them. The horizontal and vertical offset are kept. *(visible when `splash_show_on_tinyppi` = `true`)* |
+| **Show codec logos in the BaldPI overlay** | `splash_show_on_baldpi` | Off | On / Off | Also shows the format logos while the BaldPI info overlay is open. |
+| **Show video codec logo** | `splash_baldpi_show_video` | On | On / Off | Includes the HDR/video format logo in the stack. Turn it off to show the audio format logo on its own. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Show audio codec logo** | `splash_baldpi_show_audio` | On | On / Off | Includes the audio format logo in the stack. Turn it off to show the HDR/video format logo on its own. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Logo order** | `splash_baldpi_order` | Video on top, audio below | `0` Video on top, audio below<br>`1` Audio on top, video below | Which of the two logos sits on top of the stack. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Dolby Vision pill position** | `splash_baldpi_pill_position` | Bottom edge | `0` Bottom edge<br>`1` Top edge | Which edge of the logo panel the Dolby Vision layer pill sits on. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Horizontal offset** | `splash_baldpi_offset_x` | 0 % | 0 – 100 % | Moves the logos from the left edge (0%) to the right edge (100%) of the screen. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Vertical offset** | `splash_baldpi_offset_y` | 0 % | 0 – 100 % | Moves the logos from the top edge (0%) to the bottom edge (100%) of the screen. *(visible when `splash_show_on_baldpi` = `true`)* |
+| **Size (%)** | `splash_baldpi_scale` | 100 | 80 – 130 | Scales the format logos. 100% is the default size; lower values shrink them, higher values enlarge them. The horizontal and vertical offset are kept. *(visible when `splash_show_on_baldpi` = `true`)* |
 
 Each situation then has its **own copy** of the following settings. Replace
-`<mode>` with `start` (on playback start), `osd` (video OSD) or `tinyppi`
-(TinyPPI overlay) — for example `splash_osd_scale`. The defaults are the same
+`<mode>` with `start` (on playback start), `osd` (video OSD) or `baldpi`
+(BaldPI overlay) — for example `splash_osd_scale`. The defaults are the same
 for all three, and each group is only visible while its master switch is on.
 
 | Setting | ID | Default | Values | Description |
@@ -240,9 +240,9 @@ The [web dashboard](Web-Dashboard). See also
 |---|---|---|---|---|
 | **Enable web dashboard** | `web_enabled` | Off | On / Off | Serves the dashboard on this box's own address. Off by default; once it is on, anything on the same network can reach it, so do not forward its port to the internet. |
 | **Port** | `web_port` | 8099 | 1024 – 65535 | The port the dashboard listens on. Leave 8080 alone - Kodi's own web server usually has it. *(enabled when `web_enabled` is on)* |
-| **Show address and token** | `web_info` | — | button → `RunScript(script.tinyppi,web_info)` | Shows the address to open in a browser, together with the current token. *(enabled when `web_enabled` is on)* |
+| **Show address and token** | `web_info` | — | button → `RunScript(script.bald.processinfo,web_info)` | Shows the address to open in a browser, together with the current token. *(enabled when `web_enabled` is on)* |
 | **Access token** | `web_token` | (empty – generated on first use) |  | The key the dashboard asks for. Switching a VS10 mode from the browser always needs it; reading needs it only when the setting below says so. |
-| **Generate a new token** | `web_token_new` | — | button → `RunScript(script.tinyppi,web_token)` | Replaces the token with a fresh one. Every browser still holding the old one is logged out. |
+| **Generate a new token** | `web_token_new` | — | button → `RunScript(script.bald.processinfo,web_token)` | Replaces the token with a fresh one. Every browser still holding the old one is logged out. |
 | **Show the Dolby Vision metadata view** | `web_metadata` | On | On / Off | Adds the full metadata list to the dashboard - every block the stream's side data carries, the same one the on-screen view shows. It is only built for a Dolby Vision source, and it is the largest thing the page sends, so turn it off on a slow network. *(enabled when `web_enabled` is on)* |
 | **Show the film library** | `web_library` | On | On / Off | Offers the films in the video library on the dashboard (whether or not something is playing). A press starts one on the box. Also needs *Allow VS10 switching from the dashboard*. *(enabled when `web_enabled` is on)* |
 | **Show the series library** | `web_series` | On | On / Off | Offers the series in the video library on the dashboard (whether or not something is playing). A press opens one and starts an episode on the box. Also needs *Allow VS10 switching from the dashboard*. *(enabled when `web_enabled` is on)* |

@@ -20,7 +20,7 @@
 
    A page opts in by putting <div id="live"></div> where the panels belong;
    the markup and the drawing are here, the styling is in live-panels.css.  It
-   then hands the snapshot on through TinyPPI.panels.update() and the localized
+   then hands the snapshot on through BaldPI.panels.update() and the localized
    strings through .strings().
 =========================================================================== */
 
@@ -141,18 +141,18 @@
 
   /* Made before the remote, which asks it whether a tap was on a dot.  The
      switch is the settings tab's, where the page has one. */
-  const chapters = TinyPPIChapters.create({
+  const chapters = BaldPIChapters.create({
     track: $("track"), dots: $("chapterDots"), now: $("chapterNow"),
     tip: $("chapterTip"), toggle: $("chapterMarks")
   });
   /* The key that folds the remote stands in the player card's heading, and
      the whole heading folds it, as a card's heading does. */
-  const remote = TinyPPIRemote.create({
+  const remote = BaldPIRemote.create({
     nowCard: $("playerHead"), drawer: $("controlDrawer"), transport: $("transport"),
     tracks: $("tracks"), track: $("track"), bar: $("bar"), elapsed: $("tElapsed"),
     chapters
   }, pageState);
-  const uiIcon = TinyPPIRemote.icon;
+  const uiIcon = BaldPIRemote.icon;
   $("playerHead").addEventListener("click", (event) => {
     if (!event.target.closest(".control-toggle")) $("controlToggle").click();
   });
@@ -183,7 +183,7 @@
 
   /* The chart, and the history it fetches: the events and the count of
      switches in each answer are drawn here (see js/live-charts.js). */
-  const charts = TinyPPICharts.create(
+  const charts = BaldPICharts.create(
     { chartCard: el.chartCard, chart: el.chart, ranges: el.ranges },
     (data) => {
       renderEvents(data.events);
@@ -191,12 +191,12 @@
       el.eventsCard.classList.remove("hidden");
     });
 
-  TinyPPI.bindDisclosure(el.tiles, pageState + ".metrics", false);
+  BaldPI.bindDisclosure(el.tiles, pageState + ".metrics", false);
   /* The chart and the events arrive open: each is what a tab of its own is
      for now (the metadata tab and the history tab), and a tab that opens on a
      folded heading is a tab that has to be pressed twice. */
-  TinyPPI.bindDisclosure(el.chartCard, "metadata.l1", true);
-  TinyPPI.bindDisclosure(el.eventsCard, pageState + ".events", true);
+  BaldPI.bindDisclosure(el.chartCard, "metadata.l1", true);
+  BaldPI.bindDisclosure(el.eventsCard, pageState + ".events", true);
 
   /* --- what is playing -------------------------------------------------- */
 
@@ -277,7 +277,7 @@
   function renderPlot(media, title, control, art) {
     const item = media.item || {};
     const known = control && (item.kind === "movie" || item.kind === "episode") && item.id > 0 &&
-      (!TinyPPI.detailsOffered || TinyPPI.detailsOffered(item.kind));
+      (!BaldPI.detailsOffered || BaldPI.detailsOffered(item.kind));
     const playing = playingKey({ playing: true, title, media });
     if (known) plotItem = { kind: item.kind, id: item.id, title, playing };
     else plotItem = told(media) ? { kind: item.kind, title, media, art, playing } : null;
@@ -298,7 +298,7 @@
 
   /* Whether the snapshot says anything a details page could show. */
   function told(media) {
-    return !!(media.plot || "").trim() || TinyPPIDetails.ratingBadges(media, TinyPPI.T).length > 0 ||
+    return !!(media.plot || "").trim() || BaldPIDetails.ratingBadges(media, BaldPI.T).length > 0 ||
       ["directors", "writers", "cast"].some((key) => (media[key] || []).length > 0);
   }
 
@@ -313,7 +313,7 @@
   /* A press on it opens the title's details, where the page has them. */
   el.plotCard.addEventListener("click", () => {
     if (!plotItem) return;
-    const open = plotItem.media ? TinyPPI.openSnapshotDetails : TinyPPI.openDetails;
+    const open = plotItem.media ? BaldPI.openSnapshotDetails : BaldPI.openDetails;
     if (open) open(plotItem);
   });
 
@@ -342,7 +342,7 @@
   }
 
   function tint(url) {
-    if (window.TinyPPICover) TinyPPICover.show(el.nowCard, url, el.poster);
+    if (window.BaldPICover) BaldPICover.show(el.nowCard, url, el.poster);
   }
 
   /* A film with no poster is not an error; the frame just goes away, and the
@@ -369,7 +369,7 @@
 
   /* What the badges and the events say is worked out in js/readings.js. */
   const { pictureBadges, soundBadges, historySwitches, eventLabel, isTransition,
-          eventText, eventTrend } = TinyPPIReadings;
+          eventText, eventTrend } = BaldPIReadings;
 
   /* Rebuilt only when they say something else: they hold still for a whole
      film, and tearing a row down five times a second to put the same words
@@ -420,7 +420,7 @@
     el.vWarnings.textContent = String(totals.warnings || 0);
     const cacheKnown = metrics.cache !== null && metrics.cache !== undefined;
     el.vPlayerCache.textContent = cacheKnown
-      ? String(Math.round(metrics.cache)) : TinyPPI.T.na;
+      ? String(Math.round(metrics.cache)) : BaldPI.T.na;
     /* "N/A %" would read as a percentage of nothing: the unit goes with the
        figure. */
     el.vPlayerCache.nextElementSibling.textContent = cacheKnown ? "%" : "";
@@ -435,7 +435,7 @@
           : null);
     const known = fps !== null && Number.isFinite(fps);
     el.vFps.textContent = known
-      ? fps.toFixed(3).replace(/0+$/, "").replace(/[.]$/, "") : TinyPPI.T.na;
+      ? fps.toFixed(3).replace(/0+$/, "").replace(/[.]$/, "") : BaldPI.T.na;
     /* The arrow stays as it was until the rate moves again, so a glance at the
        tile says which way the last change went rather than only what the rate
        is now.  A reading that has gone away takes it with it: there is no
@@ -468,7 +468,7 @@
   function renderEvents(events) {
     if (!events || !events.length) {
       el.events.className = "events empty";
-      el.events.textContent = TinyPPI.T.events_empty;
+      el.events.textContent = BaldPI.T.events_empty;
       markMore();
       return;
     }
@@ -650,12 +650,12 @@
     chapters.relayout();
   }
 
-  window.TinyPPI.panels = {
+  window.BaldPI.panels = {
     strings, update, events, peak: charts.peak, draw, playingKey,
-    shields: TinyPPIDetails.shields, ratingGroups: TinyPPIDetails.ratingGroups,
-    facts: (credits) => TinyPPIDetails.factNodes(credits, TinyPPI.T),
-    cast: (credits) => TinyPPIDetails.castParts(credits, TinyPPI.T),
-    related: (found, open) => TinyPPIDetails.relatedParts(found, TinyPPI.T, open)
+    shields: BaldPIDetails.shields, ratingGroups: BaldPIDetails.ratingGroups,
+    facts: (credits) => BaldPIDetails.factNodes(credits, BaldPI.T),
+    cast: (credits) => BaldPIDetails.castParts(credits, BaldPI.T),
+    related: (found, open) => BaldPIDetails.relatedParts(found, BaldPI.T, open)
   };
 
 })();

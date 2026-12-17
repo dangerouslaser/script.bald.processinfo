@@ -37,7 +37,7 @@ from web.ratings import IMDB_ID
 _log = channel("web")
 
 _URL = "https://www.omdbapi.com/?"
-_AGENT = "script.tinyppi (Kodi add-on)"
+_AGENT = "script.bald.processinfo (Kodi add-on)"
 # The details view waits on it, so not for long.
 _TIMEOUT = 4.0
 # A title's answer is a few kilobytes.

@@ -1,6 +1,6 @@
 # Channel Layout Graphic
 
-TinyPPI can draw a **speaker layout** for the current audio track inside the
+BaldPI can draw a **speaker layout** for the current audio track inside the
 overlay: the full speaker arrangement is drawn dimmed, and the positions the
 track actually carries light up. A 5.1 track lights its six positions while the
 remaining slots stay dark.
@@ -20,7 +20,7 @@ off by default:
 
 The type is the one the overlay layout follows, so during a VS10 conversion
 the *Converted output* settings decide which switch applies (see
-[The TinyPPI Overlay](The-TinyPPI-Overlay#the-overlay-during-a-vs10-conversion)).
+[The BaldPI Overlay](The-BaldPI-Overlay#the-overlay-during-a-vs10-conversion)).
 The switches are re-read on every refresh, so a change applies to an overlay
 that is already open.
 

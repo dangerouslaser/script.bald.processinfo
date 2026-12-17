@@ -83,7 +83,7 @@ function panels(t, { routes = {}, token = "" } = {}) {
     .map((request) => JSON.parse(request.init.body));
   const fetched = (path) => view.requests
     .filter((request) => request.url.replace(/\?.*$/, "") === path);
-  return { ...view, $, clock, commands, fetched, P: window.TinyPPI.panels };
+  return { ...view, $, clock, commands, fetched, P: window.BaldPI.panels };
 }
 
 /* jsdom lays nothing out and has no canvas: the chart's box is given a size
@@ -143,7 +143,7 @@ const texts = (nodes) => [...nodes].map((node) => node.textContent);
 
 test("a page without a live mount point gets no panels", () => {
   const window = bare(...SCRIPTS);
-  assert.equal(window.TinyPPI.panels, undefined);
+  assert.equal(window.BaldPI.panels, undefined);
   window.close();
 });
 
@@ -224,7 +224,7 @@ test("the overview is a key under what is playing that opens the title's details
   // snapshot to show instead, there is no card.
   P.update(snap({ media: { item: { kind: "movie", id: 7 } } }));
   assert.ok(card.classList.contains("hidden"));
-  P.strings({ ...window.TinyPPI.T, plot: "Über den Film", plot_episode: "Über die Folge", details: "Details", player: "Wiedergabe" });
+  P.strings({ ...window.BaldPI.T, plot: "Über den Film", plot_episode: "Über die Folge", details: "Details", player: "Wiedergabe" });
   // Its heading follows the playing content.
   P.update(snap({ control: true, media: { plot: "Paul joins the Fremen.", item: { kind: "movie", id: 7 } } }));
   assert.equal(card.classList.contains("hidden"), false);
@@ -233,7 +233,7 @@ test("the overview is a key under what is playing that opens the title's details
   // A press opens the playing title's details, where the page has them.
   const opened = [];
   card.click();
-  window.TinyPPI.openDetails = (item) => opened.push(item);
+  window.BaldPI.openDetails = (item) => opened.push(item);
   card.click();
   assert.deepEqual(plain(opened), [{ kind: "movie", id: 7, title: "Film", playing: "movie:7" }]);
   // An episode as well; a file the library does not know, or anything else,
@@ -241,7 +241,7 @@ test("the overview is a key under what is playing that opens the title's details
   P.update(snap({ control: true, media: { item: { kind: "episode", id: 70 } } }));
   assert.equal(card.classList.contains("hidden"), false);
   assert.equal($("plotTitle").textContent, "Über die Folge");
-  P.strings({ ...window.TinyPPI.T, plot: "About the film", plot_episode: "About the episode" });
+  P.strings({ ...window.BaldPI.T, plot: "About the film", plot_episode: "About the episode" });
   assert.equal($("plotTitle").textContent, "About the episode");
   for (const item of [undefined, {}, { kind: "channel", id: 3 }, { kind: "movie", id: 0 }]) {
     P.update(snap({ control: true, media: { plot: "  ", directors: [], item } }));
@@ -253,7 +253,7 @@ test("the overview is a key under what is playing that opens the title's details
   // no details: the snapshot's own plot, ratings or credits open a page drawn
   // from them, under the playing title's pictures.
   const told = [];
-  window.TinyPPI.openSnapshotDetails = (item) => told.push(item);
+  window.BaldPI.openSnapshotDetails = (item) => told.push(item);
   const art = { poster: "p1", fanart: "f1" };
   for (const media of [{ plot: "News at nine." }, { ratings: [{ source: "imdb", rating: 7.1 }] },
                        { directors: ["Ridley Scott"] }, { writers: ["Hampton Fancher"] },
@@ -270,29 +270,29 @@ test("the overview is a key under what is playing that opens the title's details
   // A live channel's is its programme's.
   P.update(snap({ art, media: { plot: "News at nine.", item: { kind: "broadcast" } } }));
   assert.equal($("plotTitle").textContent, "About the programme");
-  P.strings({ ...window.TinyPPI.T, plot_broadcast: "Über die Sendung" });
+  P.strings({ ...window.BaldPI.T, plot_broadcast: "Über die Sendung" });
   assert.equal($("plotTitle").textContent, "Über die Sendung");
   // Without art in the snapshot, none is handed on.
   P.update(snap({ art: undefined, media: { plot: "News at nine." } }));
   card.click();
   assert.deepEqual(plain(told.at(-1).art), {});
   // An older page without the opener does nothing.
-  delete window.TinyPPI.openSnapshotDetails;
+  delete window.BaldPI.openSnapshotDetails;
   card.click();
   assert.equal(told.length, 2);
   // Nor where the box hands out no details of the kind: its shelf is off.
-  window.TinyPPI.detailsOffered = (kind) => kind === "episode";
+  window.BaldPI.detailsOffered = (kind) => kind === "episode";
   P.update(snap({ control: true, media: { item: { kind: "movie", id: 7 } } }));
   assert.ok(card.classList.contains("hidden"));
   P.update(snap({ control: true, media: { item: { kind: "episode", id: 70 } } }));
   assert.equal(card.classList.contains("hidden"), false);
-  delete window.TinyPPI.detailsOffered;
+  delete window.BaldPI.detailsOffered;
   // Nothing playing puts it away with the rest.
   P.update(snap({ media: { item: { kind: "movie", id: 7 } } }));
   P.update({ playing: false });
   assert.ok(card.classList.contains("hidden"));
   // Named by the strings, and says what a press does.
-  P.strings({ ...window.TinyPPI.T, plot: "Über den Film", plot_episode: "Über die Folge", details: "Details", player: "Wiedergabe" });
+  P.strings({ ...window.BaldPI.T, plot: "Über den Film", plot_episode: "Über die Folge", details: "Details", player: "Wiedergabe" });
   assert.equal($("plotTitle").textContent, "Über den Film");
   assert.equal($("playerTitle").textContent, "Wiedergabe");
   assert.equal(card.title, "Details");
@@ -300,7 +300,7 @@ test("the overview is a key under what is playing that opens the title's details
 
 test("rating groups separate awards, omit empty sections and explain nominations", (t) => {
   const { P, window } = panels(t);
-  Object.assign(window.TinyPPI.T, {
+  Object.assign(window.BaldPI.T, {
     ratings: "Bewertungen", awards: "Auszeichnungen", award_hint: "Nominierungen sind abgedunkelt."
   });
   assert.deepEqual(plain(P.ratingGroups({})), []);
@@ -327,7 +327,7 @@ test("rating groups separate awards, omit empty sections and explain nominations
 
 test("every award counted stands under the shields, or alone where there are none", (t) => {
   const { P, window } = panels(t);
-  Object.assign(window.TinyPPI.T, {
+  Object.assign(window.BaldPI.T, {
     ratings: "Bewertungen", awards: "Auszeichnungen", award_hint: "Nominierungen sind abgedunkelt.",
     awards_wins: "%s Gewinne", awards_win: "1 Gewinn", awards_nominations: "%s Nominierungen",
     awards_nomination: "1 Nominierung", awards_total: "%s insgesamt"
@@ -416,7 +416,7 @@ test("a title's ratings are shields with their marks, said in words", (t) => {
                    [["tipline", "Rotten Tomatoes"], ["tipline", "Certified Fresh"]]);
   assert.deepEqual(tipped(row.children[0]), [["tipline", "FSK"]]);
   // One vote is one, and the words are the reader's language's.
-  Object.assign(window.TinyPPI.T, { rating_votes: "%s Stimmen", rating_vote: "1 Stimme" });
+  Object.assign(window.BaldPI.T, { rating_votes: "%s Stimmen", rating_vote: "1 Stimme" });
   const voted = (votes) => P.shields({ ratings: [{ source: "imdb", rating: 8, votes }] })[0].title;
   assert.deepEqual([voted(1), voted(2), voted(0), voted(undefined)],
                    ["IMDb\n1 Stimme", "IMDb\n2 Stimmen", "IMDb", "IMDb"]);
@@ -426,7 +426,7 @@ test("a title's ratings are shields with their marks, said in words", (t) => {
                    [["side rottentomatoes", "/ratings/certified.svg", ""]]);
 
   // The words arrive later, and the badges say them.
-  Object.assign(window.TinyPPI.T, { my_rating: "Eigene Bewertung", top250: "Top 250 · Platz %s" });
+  Object.assign(window.BaldPI.T, { my_rating: "Eigene Bewertung", top250: "Top 250 · Platz %s" });
   rate(shown);
   const said = () => [...row.children].map((node) => node.querySelector(".said").textContent);
   assert.deepEqual(said().slice(0, 2), ["FSK 12", "IMDb 8.5"]);
@@ -514,7 +514,7 @@ test("the big awards stand last, as drawings: what was won, or else what was nom
     ["rating nominee", "cesar 2 nominated", "side award_cesar /ratings/award_cesar.svg", "2",
      "cesar\n2 nominated"]]);
   // The words arrive later, and the awards say them.
-  Object.assign(window.TinyPPI.T, { award_won: "%s gewonnen", award_nominated: "%s nominiert" });
+  Object.assign(window.BaldPI.T, { award_won: "%s gewonnen", award_nominated: "%s nominiert" });
   rate(shown);
   assert.equal(row.children[1].querySelector(".said").textContent, "Oscar 1 gewonnen");
   assert.equal(row.children[1].title, "Oscar\nVisual Effects (2015)\n4 nominiert");
@@ -531,7 +531,7 @@ test("the finish clock shows as it arrived and takes its label from the strings"
   assert.equal($("tFinishLabel").textContent, "");
   assert.equal($("tFinishTime").textContent, "23:40");
 
-  P.strings({ ...window.TinyPPI.T, ends_at: "Ends at" });
+  P.strings({ ...window.BaldPI.T, ends_at: "Ends at" });
   assert.equal($("tFinishLabel").textContent, "Ends at ");
   assert.equal($("tFinishTime").textContent, "23:40");
 
@@ -540,7 +540,7 @@ test("the finish clock shows as it arrived and takes its label from the strings"
   assert.equal($("tFinishLabel").textContent, "");
 
   P.update(snap({ finish: "23:45" }));
-  P.strings({ ...window.TinyPPI.T });          // a table without the label
+  P.strings({ ...window.BaldPI.T });          // a table without the label
   assert.equal($("tFinishLabel").textContent, "");
   assert.equal($("tFinishTime").textContent, "23:45");
 });
@@ -553,7 +553,7 @@ test("the poster is fetched once per tag and handed to the cover tint", (t) => {
   assert.equal($("artBox").classList.contains("hidden"), false);
 
   const shown = [];
-  window.TinyPPICover = { show: (card, url, image) => shown.push([card.id, url, image && image.id]) };
+  window.BaldPICover = { show: (card, url, image) => shown.push([card.id, url, image && image.id]) };
   P.update(snap({ art: { poster: "p2" } }));
   P.update(snap({ art: { poster: "p2" } }));
   assert.deepEqual(shown, [["nowCard", "/api/art?kind=poster&v=p2", "poster"]]);
@@ -611,7 +611,7 @@ test("the remote is built once and every key sends its command with the token", 
   assert.deepEqual(commands().map((command) => command.value), [-600, -60, -10, 10, 60, 600]);
   assert.ok(commands().every((command) => command.action === "seek"));
   assert.equal(requests.at(-1).init.method, "POST");
-  assert.equal(requests.at(-1).init.headers["X-TinyPPI-Token"], "AB");
+  assert.equal(requests.at(-1).init.headers["X-BaldPI-Token"], "AB");
 
   const rest = [...$("transport").querySelectorAll(".tvol .tbtn")];
   assert.deepEqual(rest.map((node) => node.dataset.label),
@@ -674,7 +674,7 @@ test("the player card shows while the add-on takes orders, and its heading folds
 
 test("the controls drawer opens on its toggle and is remembered", (t) => {
   const { $, P, window } = panels(t);
-  const stored = () => window.localStorage.getItem("tinyppi.disclosure.dashboard.controls");
+  const stored = () => window.localStorage.getItem("baldpi.disclosure.dashboard.controls");
   P.update(snap({ control: true }));
   $("controlToggle").click();
   assert.ok($("controlDrawer").classList.contains("open"));
@@ -778,8 +778,8 @@ test("track pickers: audio when there is a choice, subtitles with an off switch"
   assert.equal($("pick-audio").value, "1");
 
   // New words are carried into the pickers on the next snapshot.
-  Object.assign(window.TinyPPI.T, { audio_track: "Tonspur", off: "Aus" });
-  P.strings(window.TinyPPI.T);
+  Object.assign(window.BaldPI.T, { audio_track: "Tonspur", off: "Aus" });
+  P.strings(window.BaldPI.T);
   const kept = $("pick-audio");
   P.update(snap({ control: true, controls: { audio, audio_current: 1, subtitle } }));
   assert.notEqual($("pick-audio"), kept);
@@ -843,8 +843,8 @@ test("the offsets' captions follow new words, and one the box has none for is em
   P.update(snap({ control: true, controls: { audio_delay: 0 } }));
   assert.equal($("transport").querySelector(".finelabel").textContent, "Audio offset");
   assert.equal($("transport").querySelector("#pick-tempo"), null);
-  Object.assign(window.TinyPPI.T, { audio_offset: "" });
-  P.strings(window.TinyPPI.T);
+  Object.assign(window.BaldPI.T, { audio_offset: "" });
+  P.strings(window.BaldPI.T);
   assert.equal($("transport").querySelector(".finelabel").textContent, "");
 });
 
@@ -991,16 +991,16 @@ test("a falling frame rate is marked down, on the page and in the report", async
 
 test("the strings name every panel, range and key", async (t) => {
   const { $, P, window } = panels(t);
-  delete window.TinyPPI.T.mute;
+  delete window.BaldPI.T.mute;
   P.update(snap({ control: true, session: { seq: 3 } }));
   await settle();
   const mute = $("transport").querySelector(".mute");
   assert.equal(mute.hasAttribute("aria-label"), false, "a key with no name is left unnamed");
 
-  window.TinyPPI.T.stop = "Stopp";
-  window.TinyPPI.T.temperature = "Temperatur";
+  window.BaldPI.T.stop = "Stopp";
+  window.BaldPI.T.temperature = "Temperatur";
   P.strings({
-    ...window.TinyPPI.T,
+    ...window.BaldPI.T,
     metrics: "Messwerte", controls: "Steuerung", switches: "Wechsel", warnings: "Warnungen",
     player_cache: "Puffer", fps: "BPS", chart: "Helligkeit", peak: "Spitze", average: "Mittel",
     events: "Ereignisse", range_1m: "1 Min.", range_10m: undefined, range_all: "Alles",
@@ -1025,7 +1025,7 @@ test("the strings name every panel, range and key", async (t) => {
 
 test("the chart card shows with luminance to draw and its ranges switch", (t) => {
   const { $, P, window, fetched } = panels(t);
-  delete window.TinyPPI.T.range_all;
+  delete window.BaldPI.T.range_all;
   P.update(snap({ metrics: metrics({ l1: {} }) }));
   assert.ok($("chartCard").classList.contains("hidden"));
   assert.equal($("ranges").children.length, 0);
@@ -1190,7 +1190,7 @@ test("the chart is drawn again on a new tint, a resize and when its tab asks", (
   P.update(snap());
   const drawn = chart.frames.length;
 
-  window.document.dispatchEvent(new window.CustomEvent("tinyppi-tint"));
+  window.document.dispatchEvent(new window.CustomEvent("baldpi-tint"));
   assert.equal(chart.frames.length, drawn + 1);
 
   window.dispatchEvent(new window.Event("resize"));
@@ -1230,7 +1230,7 @@ test("the event list is shaded while there is more of it below", (t) => {
 test("when playback ends the panels are put away once and the ended title's events stay", async (t) => {
   const { $, P, window, clock, fetched } = panels(t);
   const shown = [];
-  window.TinyPPICover = { show: (card, url) => shown.push(url) };
+  window.BaldPICover = { show: (card, url) => shown.push(url) };
   const playing = snap({ control: true, finish: "23:40", art: { poster: "p1" },
                          controls: { audio: [{ index: 0, label: "A" }, { index: 1, label: "B" }] },
                          metrics: metrics({ fps_out: 24 }) });
@@ -1246,7 +1246,7 @@ test("when playback ends the panels are put away once and the ended title's even
   assert.ok($("tFinish").classList.contains("hidden"));
   assert.deepEqual([$("tFps").textContent, $("tFps").className], ["", "trend"]);
   assert.equal($("controlDrawer").classList.contains("open"), false);
-  assert.equal(window.localStorage.getItem("tinyppi.disclosure.dashboard.controls"), "1");
+  assert.equal(window.localStorage.getItem("baldpi.disclosure.dashboard.controls"), "1");
   assert.equal(fetched("/api/history").length, 1, "the ended title's events are asked for");
   await settle();
   assert.equal($("eventsCard").classList.contains("hidden"), false);
@@ -1399,7 +1399,7 @@ test("each card leads to the person's page on TMDb, or to a search for their nam
 
 test("a film's cinema release, budget and takings follow its names, in the reader's own writing", (t) => {
   const { P, window } = panels(t);
-  Object.assign(window.TinyPPI.T, { cinema: "Kinostart", budget: "Budget", revenue: "Eingespielt",
+  Object.assign(window.BaldPI.T, { cinema: "Kinostart", budget: "Budget", revenue: "Eingespielt",
                                     profit: "Profit", loss: "Verlust" });
   const facts = (credits) => plain(P.facts(credits).map((node) =>
     [node.querySelector("dt").textContent, node.querySelector("dd").textContent]));
@@ -1497,7 +1497,7 @@ test("enriched crew retains portraits and localizes role codes", (t) => {
 
 test("a show's state, network, size and episodes either side of today follow its names", (t) => {
   const { P, window } = panels(t);
-  Object.assign(window.TinyPPI.T, { status: "Status", status_returning: "Wird fortgesetzt",
+  Object.assign(window.BaldPI.T, { status: "Status", status_returning: "Wird fortgesetzt",
                                     network: "Sender", seasons_episodes: "Staffeln/Folgen",
                                     next_episode: "Nächste Folge", last_episode: "Letzte Folge" });
   const facts = (credits) => plain(P.facts(credits).map((node) =>
@@ -1516,7 +1516,7 @@ test("a show's state, network, size and episodes either side of today follow its
 
 test("a film's series and the library's recommendations are rows of posters", (t) => {
   const { P, window } = panels(t);
-  Object.assign(window.TinyPPI.T, { this_film: "Dieser Film", recommended: "Mehr davon",
+  Object.assign(window.BaldPI.T, { this_film: "Dieser Film", recommended: "Mehr davon",
                                     on_tmdb: "Öffnet TMDb" });
   const opened = [];
   const parts = P.related({

@@ -86,7 +86,7 @@ def test_skipped_frames_are_published_as_rate_and_total(driver):
     tick(watch)
     assert published() == "1|3" and fps_drop_reading() == (1, 3)
     # The play time of the reading that showed the drop, a pass back.
-    assert "TinyPPI [fps]: 3 frame(s) dropped near 25 s" in [line for _level, line in xbmc.LOG]
+    assert "BaldPI [fps]: 3 frame(s) dropped near 25 s" in [line for _level, line in xbmc.LOG]
     tick(watch, 10)
     assert published() == "0|3"
 
@@ -149,7 +149,7 @@ def test_a_jump_of_the_play_time_is_a_seek(driver):
     read = driver.readings
     tick(watch)
     assert published() == "0|0" and driver.readings == read
-    assert "TinyPPI [fps]: play time jumped by 121.0 s: a seek" in [
+    assert "BaldPI [fps]: play time jumped by 121.0 s: a seek" in [
         line for _level, line in xbmc.LOG]
     tick(watch, 20)
     assert published() == "0|0"                              # the 10 never counted
@@ -201,7 +201,7 @@ def test_without_readings_the_row_empties(driver, monkeypatch, missing):
     notes = [line for _level, line in xbmc.LOG if "no reading" in line]
     what = {"play time": "the play time", "frame rate": "the frame rate",
             "layer": "the time stamp on screen"}[missing]
-    assert notes == [f"TinyPPI [fps]: no reading in 3 passes in a row: {what} is missing"]
+    assert notes == [f"BaldPI [fps]: no reading in 3 passes in a row: {what} is missing"]
 
 
 def test_without_a_video_nothing_is_published(driver):
@@ -324,4 +324,4 @@ def test_a_failing_pass_is_logged_once_and_the_thread_goes_on(monkeypatch):
     watch.run()
     assert len(passes) == 3
     assert [line for _level, line in xbmc.LOG if "dropped frames" in line] == [
-        "TinyPPI [fps]: counting the dropped frames failed: no player"]
+        "BaldPI [fps]: counting the dropped frames failed: no player"]

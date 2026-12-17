@@ -3,7 +3,7 @@
 Dolby Vision-capable Amlogic chips contain Dolby's **VS10** engine, which can
 convert the decoded picture before it leaves the box: SDR up to HDR10 or Dolby
 Vision, HDR10 down to SDR or up to Dolby Vision, Dolby Vision down to SDR.
-TinyPPI offers these conversions for the playing title through the **VS10
+BaldPI offers these conversions for the playing title through the **VS10
 dialog**, through direct `run_mode` commands, and from the
 [web dashboard](Web-Dashboard).
 
@@ -25,9 +25,9 @@ dialog**, through direct `run_mode` commands, and from the
 
 ## Opening the dialog
 
-- `RunScript(script.tinyppi,dialog)` from a key, or
-- `NotifyAll(script.tinyppi,open_dialog)` (fastest), or
-- **Settings → General → Launch mode → VS10 dialog**, so the normal TinyPPI
+- `RunScript(script.bald.processinfo,dialog)` from a key, or
+- `NotifyAll(script.bald.processinfo,open_dialog)` (fastest), or
+- **Settings → General → Launch mode → VS10 dialog**, so the normal BaldPI
   key opens the dialog instead of the overlay.
 
 The dialog has the same requirements as the overlay: CoreELEC 22+, fullscreen
@@ -48,7 +48,7 @@ closing.
 
 ## Which modes are offered
 
-The first button is always **Player process info**, which opens the TinyPPI
+The first button is always **Player process info**, which opens the BaldPI
 overlay. The other buttons depend on the source:
 
 | Source | Buttons | Mode applied |
@@ -116,7 +116,7 @@ button text, black by default). See [Colors and Themes](Colors-and-Themes).
 keymaps and automation:
 
 ```
-RunScript(script.tinyppi,run_mode,<mode>)
+RunScript(script.bald.processinfo,run_mode,<mode>)
 ```
 
 | Mode | Output | Notes |
@@ -141,21 +141,21 @@ take it.
 ### 1. Native VS10 actions first
 
 Newer CoreELEC builds contain native `vs10.*` actions (`vs10.original`,
-`vs10.dv`, `vs10.hdr10`, `vs10.sdr`). TinyPPI detects them once per session by
+`vs10.dv`, `vs10.hdr10`, `vs10.sdr`). BaldPI detects them once per session by
 asking Kodi for the setting `coreelec.amlogic.dolbyvision.vs10.dv`, which
 arrived together with them.
 
-When they exist and a video plays, TinyPPI sends the action and watches the
+When they exist and a video plays, BaldPI sends the action and watches the
 Dolby Vision driver for up to 500 ms. If the driver state changed, the switch
-is done. If it did not — or no video plays — TinyPPI falls back to its own
+is done. If it did not — or no video plays — BaldPI falls back to its own
 path.
 
 `sdr8` has no native action (`vs10.sdr` always means 10-bit SDR), so it always
-takes TinyPPI's own path, which keeps 8-bit and 10-bit SDR distinct.
+takes BaldPI's own path, which keeps 8-bit and 10-bit SDR distinct.
 
-### 2. TinyPPI's own path (sysfs)
+### 2. BaldPI's own path (sysfs)
 
-TinyPPI writes the same Amlogic Dolby Vision driver nodes CoreELEC's Kodi
+BaldPI writes the same Amlogic Dolby Vision driver nodes CoreELEC's Kodi
 writes when it opens or closes a decoder:
 
 | Node | Role |
@@ -177,7 +177,7 @@ is allowed to stop, and only then is Dolby Vision disabled. Writing
 
 ### 3. Player-LED or TV-LED
 
-For a Dolby Vision output TinyPPI reads Kodi's
+For a Dolby Vision output BaldPI reads Kodi's
 `coreelec.amlogic.dolbyvisionled` setting (0 = TV-LED, 1 = Player-LED) and
 picks tunnelled IPT or plain IPT accordingly, setting the matching low-latency
 policy. If the setting cannot be read, the driver's current low-latency policy
@@ -186,7 +186,7 @@ is used; failing that, TV-LED (CoreELEC's default).
 ### 4. HDR10 ↔ Dolby Vision goes through SDR
 
 The driver cannot move directly between an HDR10 and a Dolby Vision output.
-When such a switch is requested during playback, TinyPPI makes **two complete
+When such a switch is requested during playback, BaldPI makes **two complete
 switches** — first to SDR10, then, once the Dolby Vision core is down and after
 a 250 ms pause, to the requested mode — exactly as if you had pressed SDR and
 then the mode by hand. A staged switch is bounded at 15 s.
@@ -196,7 +196,7 @@ then the mode by hand. A staged switch is bounded at 15 s.
 Kodi only re-negotiates the HDMI output when the stream's own HDR type changes.
 A VS10 switch during playback bypasses that, so the TV would stay on the old
 format with wrong colors (most visibly in Player-LED mode). After a switch
-TinyPPI waits for the driver to confirm the new output and then sets the
+BaldPI waits for the driver to confirm the new output and then sets the
 Amlogic `UPDATE` property on the HDMI connector through DRM — the same step
 Kodi uses to re-apply the current mode.
 
@@ -221,19 +221,19 @@ Every switch is logged (see [Troubleshooting](Troubleshooting#reading-the-log)).
 Typical lines:
 
 ```
-TinyPPI: native VS10 Actions available -> preferred during playback, with sysfs fallback if they don't take effect
-TinyPPI: mode 'dv' set via VS10 Actions -> Action(vs10.dv)
-TinyPPI: 'sdr8' has no native VS10 action -> using built-in TinyPPI VS10 (sysfs) to keep the exact output
-TinyPPI: /sys/class/amdolby_vision/dv_mode = 5
-TinyPPI: mode 'sdr8' set via built-in TinyPPI VS10 (sysfs)
-TinyPPI: 'dv' cannot be reached from the output now on the wire in one switch -> going through SDR first
+BaldPI: native VS10 Actions available -> preferred during playback, with sysfs fallback if they don't take effect
+BaldPI: mode 'dv' set via VS10 Actions -> Action(vs10.dv)
+BaldPI: 'sdr8' has no native VS10 action -> using built-in BaldPI VS10 (sysfs) to keep the exact output
+BaldPI: /sys/class/amdolby_vision/dv_mode = 5
+BaldPI: mode 'sdr8' set via built-in BaldPI VS10 (sysfs)
+BaldPI: 'dv' cannot be reached from the output now on the wire in one switch -> going through SDR first
 ```
 
 Warning signs:
 
 | Line | Meaning |
 |---|---|
-| `FAILED /sys/...: [Errno …]` and `mode '…' NOT set via built-in TinyPPI VS10 (sysfs)` | The driver node was not writable — usually not an Amlogic Dolby Vision box, or an unsupported kernel. |
+| `FAILED /sys/...: [Errno …]` and `mode '…' NOT set via built-in BaldPI VS10 (sysfs)` | The driver node was not writable — usually not an Amlogic Dolby Vision box, or an unsupported kernel. |
 | `VS10 Action(…) had no effect on the DV driver -> falling back …` | The native action did nothing; the sysfs path was used instead. |
 | `'…' did not move the driver's output mode -> no display reset` | The driver did not confirm the change within 1 s. |
 | `'…' is being applied to a Dolby Vision title that also carries HDR10+ …` | A `run_mode` on a hybrid grade; the output may not change. |

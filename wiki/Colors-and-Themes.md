@@ -1,6 +1,6 @@
 # Colors and Themes
 
-Every view TinyPPI draws — the overlay, the Dolby Vision metadata view, the
+Every view BaldPI draws — the overlay, the Dolby Vision metadata view, the
 VS10 dialog, the codec logos and the channel graphic — has its own complete set
 of colors. There are **67 color settings**, each paired with an **opacity
 slider**.
@@ -14,15 +14,15 @@ slider**.
 ## Choosing a color
 
 1. Open the add-on settings and go to the category of the view
-   (**TinyPPI overlay**, **DV metadata**, **Codec logos**, **VS10 dialog**,
+   (**BaldPI overlay**, **DV metadata**, **Codec logos**, **VS10 dialog**,
    **Channels**).
-2. Select a color row. Kodi's **color picker** opens with TinyPPI's palette of
+2. Select a color row. Kodi's **color picker** opens with BaldPI's palette of
    **250 colors**, sorted by color (see [Palettes](#palettes)). Every tile has
    a name, and the setting's default tile is marked **(Default)**.
 3. Pick a tile. The row now shows a dot in that color and its name, so the
    settings list always tells you which color is in force.
 
-The change applies at once — even to a TinyPPI view that is open at the time.
+The change applies at once — even to a BaldPI view that is open at the time.
 Cancelling the picker leaves the setting unchanged.
 
 ### Any color as HEX
@@ -46,7 +46,7 @@ with its slider.
 
 Two opacities have side effects:
 
-- **TinyPPI overlay → Background → Transparency = 0 %** hides the header title,
+- **BaldPI overlay → Background → Transparency = 0 %** hides the header title,
   the header icon and the separator lines too, leaving only the readings on
   the picture.
 - **Global background** sliders default to **0 %** (off). Raise one to dim the
@@ -58,7 +58,7 @@ Two opacities have side effects:
 
 At start-up and whenever a color changes, the service resolves every color
 setting to an `AARRGGBB` value and publishes it as a property of Kodi's Home
-window, for example `Window(10000).Property(TinyPPI.OutputColor)`. The skin
+window, for example `Window(10000).Property(BaldPI.OutputColor)`. The skin
 files read these properties, which is why changes show up without reopening a
 view. The full list of property names is on the [Architecture](Architecture)
 page.
@@ -254,5 +254,5 @@ To reset a single color, open its picker and choose the tile marked
 **(Default)**, then set its **Transparency** back to the default listed above.
 
 To reset **all** settings, close Kodi's settings dialog, delete
-`/storage/.kodi/userdata/addon_data/script.tinyppi/settings.xml` (note your
+`/storage/.kodi/userdata/addon_data/script.bald.processinfo/settings.xml` (note your
 dashboard token first if you want to keep it) and restart Kodi.

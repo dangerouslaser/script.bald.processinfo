@@ -92,7 +92,7 @@ def test_a_film_is_asked_for_by_its_id_and_logged(monkeypatch):
     assert asked == ["https://whatson-api.onrender.com/?imdbId=tt0133093&item_type=movie"]
     assert set(found) == {"tomatoes", "popcorn"} and keep == whatson._KEPT
     assert (xbmc.LOGINFO,
-            "TinyPPI [web]: WhatsOn rated imdb tt0133093: tomatoes (certified), popcorn") \
+            "BaldPI [web]: WhatsOn rated imdb tt0133093: tomatoes (certified), popcorn") \
         in xbmc.LOG
     monkeypatch.setattr(whatson, "_answer", lambda url: asked.append(url) or {})
     assert fetch("tmdb", "a b") == ({}, whatson._KEPT)
@@ -165,7 +165,7 @@ def test_the_answer_is_read_as_json(monkeypatch, body, answer):
     monkeypatch.setattr(whatson.urllib.request, "urlopen", urlopen)
     assert whatson._answer("https://whatson-api.onrender.com/x") == answer
     assert seen == {"url": "https://whatson-api.onrender.com/x", "timeout": whatson._TIMEOUT,
-                    "accept": "application/json", "agent": "script.tinyppi (Kodi add-on)"}
+                    "accept": "application/json", "agent": "script.bald.processinfo (Kodi add-on)"}
     assert response.asked == whatson._BIGGEST
 
 

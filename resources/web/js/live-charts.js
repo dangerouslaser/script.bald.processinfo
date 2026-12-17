@@ -15,7 +15,7 @@
    Loaded after core.js and before js/live-panels.js.
 =========================================================================== */
 
-window.TinyPPICharts = (function () {
+window.BaldPICharts = (function () {
 
   /* How much of the past the live buffer holds, in seconds.  It is what the
      one-minute range draws; the longer ones come from the add-on, which has
@@ -126,7 +126,7 @@ window.TinyPPICharts = (function () {
         button.className = "range";
         button.dataset.range = String(seconds);
         button.dataset.key = key;
-        button.textContent = TinyPPI.T[key] || key;
+        button.textContent = BaldPI.T[key] || key;
         button.addEventListener("click", () => {
           range = seconds;
           markRange();
@@ -162,7 +162,7 @@ window.TinyPPICharts = (function () {
       if (!force && now - pastAt < HISTORY_REFRESH) return;
       lastTry = now;
       fetching = true;
-      TinyPPI.getJSON("/api/history").then((data) => {
+      BaldPI.getJSON("/api/history").then((data) => {
         past = data;
         pastAt = Date.now();
         pastSeq = data.seq;
@@ -292,7 +292,7 @@ window.TinyPPICharts = (function () {
     /* The charts' colours come from the card they are drawn in, which the
        adaptive theme repaints from the poster.  A canvas cannot notice that on
        its own, so js/cover-tint.js says when it has happened. */
-    document.addEventListener("tinyppi-tint", () => drawCharts());
+    document.addEventListener("baldpi-tint", () => drawCharts());
 
     /* The highest L1 peak in the samples the page holds, or null where the
        source carried no luminance to sample. */

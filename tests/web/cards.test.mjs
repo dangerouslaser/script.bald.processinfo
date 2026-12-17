@@ -110,7 +110,7 @@ const rowsOf = (view, tab) => [...arranger(view, tab).querySelectorAll(".arrange
 const rowOf = (view, tab, id) => rowsOf(view, tab).find((row) => row.dataset.card === id);
 const listed = (view, tab) => rowsOf(view, tab).map((row) => row.dataset.card);
 const order = (view, id) => Number(view.$(id).style.order);
-const stored = (view) => JSON.parse(view.window.localStorage.getItem("tinyppi.cards"));
+const stored = (view) => JSON.parse(view.window.localStorage.getItem("baldpi.cards"));
 const offered = ({ window }) =>
   [...window.document.querySelectorAll("#tabBar .tab:not(.hidden)")].map((key) => key.dataset.tab);
 
@@ -135,22 +135,22 @@ test("the order rule is the app's: stored cards first, new ones after the card t
   assert.equal(moveCard([], ["a", "b"], "z", 1), null);
   // A move that cannot be made stores nothing.
   view.window.moveCardBy("films", "recentFilmsCard", -1);
-  assert.equal(view.window.localStorage.getItem("tinyppi.cards"), null);
+  assert.equal(view.window.localStorage.getItem("baldpi.cards"), null);
 });
 
 test("storage that is broken, blocked or holds something else leaves every card where it is", async (t) => {
-  const broken = await open(t, { raw: { "tinyppi.cards": "{not json",
-                                        "tinyppi.hiddentabs": "{not json" } });
+  const broken = await open(t, { raw: { "baldpi.cards": "{not json",
+                                        "baldpi.hiddentabs": "{not json" } });
   assert.equal(broken.$("cardsReset").disabled, true);
   assert.ok(offered(broken).includes("films"));
 
-  const odd = await open(t, { stored: { "tinyppi.cards": 5, "tinyppi.hiddentabs": "films" } });
+  const odd = await open(t, { stored: { "baldpi.cards": 5, "baldpi.hiddentabs": "films" } });
   assert.equal(odd.$("cardsReset").disabled, true);
   assert.equal(offered(odd).includes("films"), false);
 
   // An order that is no list, and names that are no names, are let go of;
   // the rest stands.
-  const mixed = await open(t, { stored: { "tinyppi.cards": {
+  const mixed = await open(t, { stored: { "baldpi.cards": {
     orders: { films: "filmsCard", series: ["seriesCard", 3] }, hidden: [4, "films/filmsCard"] } } });
   assert.ok(mixed.$("filmsCard").classList.contains("userhidden"));
   await arrange(mixed, "recentFilmsCard");
@@ -284,7 +284,7 @@ test("moving a card changes where the tab draws it, and is kept for the next vis
   await pressKey(view, "films", "filmsCard", "down");
   await pressKey(view, "films", "filmsCard", "up");
 
-  const again = await open(t, { stored: { "tinyppi.cards": stored(view) } });
+  const again = await open(t, { stored: { "baldpi.cards": stored(view) } });
   assert.ok(order(again, "filmsCard") < order(again, "unseenFilmsCard"));
   // The row that was away when the order was stored lands where it would have.
   assert.ok(order(again, "continueFilmsCard") < order(again, "recentFilmsCard"));
@@ -311,7 +311,7 @@ test("a card taken off the tab is still listed, faded, and can be put back", asy
 });
 
 test("a tab with every card taken off says so, with the way back", async (t) => {
-  const view = await open(t, { stored: { "tinyppi.cards": { orders: {}, hidden: [
+  const view = await open(t, { stored: { "baldpi.cards": { orders: {}, hidden: [
     "films/recentFilmsCard", "films/unseenFilmsCard", "films/filmsCard"] } } });
   const note = view.$("tab-films").querySelector(".allhidden");
   assert.ok(note);
@@ -324,7 +324,7 @@ test("a tab with every card taken off says so, with the way back", async (t) => 
 });
 
 test("reset puts one tab back; the settings put every tab back", async (t) => {
-  const view = await open(t, { stored: { "tinyppi.cards": {
+  const view = await open(t, { stored: { "baldpi.cards": {
     orders: { films: ["filmsCard", "recentFilmsCard"], series: ["seriesCard"] },
     hidden: ["films/recentFilmsCard", "series/unseenSeriesCard"] } } });
   assert.equal(view.$("cardsReset").disabled, false);
@@ -382,9 +382,9 @@ test("a tab switched off in the settings leaves the bar, and comes back when swi
   assert.equal(view.window.document.querySelector(".tabpanel.active").dataset.tab, "live");
   view.window.selectTab("films");
   assert.equal(view.window.document.querySelector(".tabpanel.active").dataset.tab, "live");
-  assert.deepEqual(JSON.parse(view.window.localStorage.getItem("tinyppi.hiddentabs")), ["films"]);
+  assert.deepEqual(JSON.parse(view.window.localStorage.getItem("baldpi.hiddentabs")), ["films"]);
 
-  const again = await open(t, { stored: { "tinyppi.hiddentabs": ["films"] } });
+  const again = await open(t, { stored: { "baldpi.hiddentabs": ["films"] } });
   assert.equal(offered(again).includes("films"), false);
   const back = [...again.$("tabSwitches").querySelectorAll("input")]
     .find((input) => input.dataset.tab === "films");
@@ -395,7 +395,7 @@ test("a tab switched off in the settings leaves the bar, and comes back when swi
 });
 
 test("live and the settings cannot be switched off, and a stored name that is no tab is ignored", async (t) => {
-  const view = await open(t, { stored: { "tinyppi.hiddentabs": ["live", "settings", "nowhere"] } });
+  const view = await open(t, { stored: { "baldpi.hiddentabs": ["live", "settings", "nowhere"] } });
   assert.ok(offered(view).includes("live"));
   assert.ok(offered(view).includes("settings"));
   view.window.setTabHidden("live", true);

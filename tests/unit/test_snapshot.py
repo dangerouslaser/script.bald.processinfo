@@ -134,7 +134,7 @@ def test_the_last_title_is_kept_after_it_ends():
 
 def test_metadata_needs_dolby_vision_and_the_setting():
     play()
-    xbmcgui.Window(10000).setProperty("TinyPPI.HdrType", "hdr10")
+    xbmcgui.Window(10000).setProperty("BaldPI.HdrType", "hdr10")
     assert SnapshotBuilder().build(metadata=True)["metadata"] == []
 
 
@@ -262,7 +262,7 @@ def test_what_the_ratings_can_be_asked_for_by_is_logged_once_a_title(rated, monk
     builder.build()
     builder.build()
     told = [line for _level, line in xbmc.LOG if "Ratings of the playing title" in line]
-    assert told == ["TinyPPI [web]: Ratings of the playing title: ids imdb tt0111161; "
+    assert told == ["BaldPI [web]: Ratings of the playing title: ids imdb tt0111161; "
                     "the library's: imdb; MDBList key given, WhatsOn key empty"]
     _asked, given = rated
     given["found"] = {**given["found"], "ids": {}, "ratings": []}

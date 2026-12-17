@@ -7,20 +7,20 @@ views.
 
 ## 1. Open the overlay
 
-TinyPPI only opens while a **video is playing in fullscreen**. In any other
+BaldPI only opens while a **video is playing in fullscreen**. In any other
 window a launch does nothing.
 
 1. Start a film or an episode and let it go fullscreen.
-2. Press the key or remote button you mapped to TinyPPI (see
+2. Press the key or remote button you mapped to BaldPI (see
    [Launching and Keymaps](Launching-and-Keymaps) — the Keymap Editor route
    takes a minute). The fullscreen video window has to be the active window
    when the key is pressed: started from the add-on browser, with the video
-   running behind a menu, TinyPPI quietly does nothing.
+   running behind a menu, BaldPI quietly does nothing.
 3. The overlay appears over the lower left of the picture and refreshes ten
    times a second.
 
 What opens is decided by **Settings → General → Launch mode**:
-**TinyPPI** (the overlay, default) or **VS10 dialog**.
+**BaldPI** (the overlay, default) or **VS10 dialog**.
 
 ---
 
@@ -38,7 +38,7 @@ A reading that has just changed is written in the **Changed values** color
 (light blue by default) for 750 ms, so the live values — the L1 frame
 luminance, the L5 active area, bitrates — stand out from the ones that stay put.
 
-Every row is explained on [The TinyPPI Overlay](The-TinyPPI-Overlay).
+Every row is explained on [The BaldPI Overlay](The-BaldPI-Overlay).
 
 ---
 
@@ -46,10 +46,10 @@ Every row is explained on [The TinyPPI Overlay](The-TinyPPI-Overlay).
 
 | Key | On the overlay |
 |---|---|
-| **Back** / **Esc** | Close TinyPPI. |
+| **Back** / **Esc** | Close BaldPI. |
 | **OK** / **Enter** | On a Dolby Vision source: open the [Dolby Vision metadata view](Dolby-Vision-Metadata-View). Elsewhere: nothing. |
 | **Arrow keys** | Only with **Settings → General → Move with the arrow keys** on: nudge the overlay 10 px per press. The move is not saved. |
-| **The launch key again** | Toggles TinyPPI closed. |
+| **The launch key again** | Toggles BaldPI closed. |
 
 The overlay also closes on its own when playback stops, when you leave
 fullscreen video, or after **Settings → General → Auto-hide** seconds (off by
@@ -64,7 +64,7 @@ picture: SDR to HDR10 or Dolby Vision, HDR10 to SDR or Dolby Vision, Dolby
 Vision to SDR. To try it:
 
 - set **Launch mode** to **VS10 dialog**, or
-- map a second key to `RunScript(script.tinyppi,dialog)`.
+- map a second key to `RunScript(script.bald.processinfo,dialog)`.
 
 The dialog offers the modes that make sense for the playing source plus a
 **Player process info** button that opens the overlay. Details:

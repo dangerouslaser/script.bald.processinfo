@@ -1,6 +1,6 @@
 # Installation
 
-This page covers what TinyPPI needs, how to install and update it, and where it
+This page covers what BaldPI needs, how to install and update it, and where it
 keeps its data.
 
 ---
@@ -9,11 +9,11 @@ keeps its data.
 
 | Requirement | Details |
 |---|---|
-| **Operating system** | **CoreELEC 22 or later.** TinyPPI checks for `/etc/coreelec` (or a `coreelec` entry in `/etc/os-release`) and for a Kodi major version of 22 or higher before it opens a view. On anything else it shows *"Only CoreELEC 22 or later is supported"*. |
+| **Operating system** | **CoreELEC 22 or later.** BaldPI checks for `/etc/coreelec` (or a `coreelec` entry in `/etc/os-release`) and for a Kodi major version of 22 or higher before it opens a view. On anything else it shows *"Only CoreELEC 22 or later is supported"*. |
 | **Kodi** | Kodi 22 (the add-on imports `xbmc.python` 3.1.0). |
 | **Hardware** | An **Amlogic** device running CoreELEC. The Amlogic driver supplies the display mode, pixel format, EOTF/gamut and Dolby Vision state; VS10 switching writes to the Amlogic Dolby Vision driver. |
 | **Skin** | A skin with a **1080i** layout (Estuary and most current skins). A skin that ships a `720p` folder is refused with *"720p skins are not supported"*. |
-| **Dependency** | [`script.module.sidedata`](https://github.com/matthane/script.module.sidedata) **1.6.0 or later**. It parses the raw Dolby Vision / HDR side data CoreELEC 22 publishes. Kodi installs it together with TinyPPI as a declared dependency. |
+| **Dependency** | [`script.module.sidedata`](https://github.com/matthane/script.module.sidedata) **1.6.0 or later**. It parses the raw Dolby Vision / HDR side data CoreELEC 22 publishes. Kodi installs it together with BaldPI as a declared dependency. |
 | **Network** *(dashboard only)* | A phone, tablet or laptop on the same local network as the box. No internet access is needed. |
 
 > **Why CoreELEC 22?** All Dolby Vision and HDR readings come from
@@ -35,10 +35,10 @@ keeps its data.
    just added.
 4. Install the repository ZIP file it contains.
 5. Go to **Install from repository**, open the repository, choose
-   **Program add-ons → TinyPPI** and select **Install**.
+   **Program add-ons → BaldPI** and select **Install**.
 6. Confirm the dependency list (it includes `script.module.sidedata`).
 
-Installing from the repository is what keeps TinyPPI updated: Kodi checks the
+Installing from the repository is what keeps BaldPI updated: Kodi checks the
 repository and installs new versions on its own, following your
 **Settings → System → Add-ons → Updates** choice.
 
@@ -49,7 +49,7 @@ repository and installs new versions on its own, following your
 
 ## After installing
 
-TinyPPI has two parts:
+BaldPI has two parts:
 
 - A **background service** that starts with Kodi. It publishes the color theme,
   registers the overlay's fonts in the active skin, runs the codec-logo splash,
@@ -60,7 +60,7 @@ TinyPPI has two parts:
   [Launching and Keymaps](Launching-and-Keymaps).
 
 Nothing has to be configured before first use. Start a video, switch to
-fullscreen, and launch TinyPPI. The defaults are listed in the
+fullscreen, and launch BaldPI. The defaults are listed in the
 [Settings Reference](Settings-Reference).
 
 On first start after an update the service may print a few log lines such as
@@ -73,7 +73,7 @@ texture(s)"*. Both are expected.
 ## Updating
 
 - **From the repository:** automatic, or **Add-ons → My add-ons → Program
-  add-ons → TinyPPI → Update**.
+  add-ons → BaldPI → Update**.
 - Settings are kept across updates. Settings removed in a newer version are
   ignored, and color values from older versions are migrated.
 - The **What's new** text in the add-on information shows the changes of the
@@ -84,29 +84,29 @@ texture(s)"*. Both are expected.
 
 ## Uninstalling
 
-**Add-ons → My add-ons → Program add-ons → TinyPPI → Uninstall.** Kodi asks
+**Add-ons → My add-ons → Program add-ons → BaldPI → Uninstall.** Kodi asks
 whether to remove the add-on's data as well. If you keep it, the data folder
 below stays in place.
 
-TinyPPI also adds two font entries (`font23_narrow` at 21 px and `font32` at
+BaldPI also adds two font entries (`font23_narrow` at 21 px and `font32` at
 32 px, both using Kodi's own `arial.ttf`) to the active skin's `Font.xml`. They
 are harmless when unused, and a skin update or reinstall replaces `Font.xml`
 anyway.
 
 ---
 
-## Where TinyPPI keeps its data
+## Where BaldPI keeps its data
 
 | Path (CoreELEC) | Contents |
 |---|---|
-| `/storage/.kodi/addons/script.tinyppi/` | The add-on itself. Replaced on every update, so do not edit files here. |
-| `/storage/.kodi/userdata/addon_data/script.tinyppi/settings.xml` | Your settings, including the dashboard access token. |
-| `/storage/.kodi/userdata/addon_data/script.tinyppi/imax_titles.txt` | *Optional.* Your own additions to the IMAX title list (see [IMAX Detection](IMAX-Detection)). Survives updates. |
-| `/storage/.kodi/userdata/addon_data/script.tinyppi/scaled_images/` | Codec logos scaled down to their on-screen size. A cache: deleting it is safe, and it is rebuilt when needed. |
-| `/storage/.kodi/temp/kodi.log` | Kodi's log. Every TinyPPI line starts with `TinyPPI` (see [Troubleshooting](Troubleshooting#reading-the-log)). |
+| `/storage/.kodi/addons/script.bald.processinfo/` | The add-on itself. Replaced on every update, so do not edit files here. |
+| `/storage/.kodi/userdata/addon_data/script.bald.processinfo/settings.xml` | Your settings, including the dashboard access token. |
+| `/storage/.kodi/userdata/addon_data/script.bald.processinfo/imax_titles.txt` | *Optional.* Your own additions to the IMAX title list (see [IMAX Detection](IMAX-Detection)). Survives updates. |
+| `/storage/.kodi/userdata/addon_data/script.bald.processinfo/scaled_images/` | Codec logos scaled down to their on-screen size. A cache: deleting it is safe, and it is rebuilt when needed. |
+| `/storage/.kodi/temp/kodi.log` | Kodi's log. Every BaldPI line starts with `BaldPI` (see [Troubleshooting](Troubleshooting#reading-the-log)). |
 
 On other Kodi installs the same folders live under Kodi's `userdata` directory
-(`special://profile/addon_data/script.tinyppi/`).
+(`special://profile/addon_data/script.bald.processinfo/`).
 
 ---
 

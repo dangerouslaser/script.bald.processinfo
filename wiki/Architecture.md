@@ -1,6 +1,6 @@
 # Architecture
 
-How TinyPPI is put together — for contributors, skinners and anyone curious
+How BaldPI is put together — for contributors, skinners and anyone curious
 about what runs on the box. For the build and test workflow see
 [Development and Testing](Development-and-Testing).
 
@@ -42,7 +42,7 @@ them as **window properties**; the skin files only lay them out.
 ## Repository layout
 
 ```
-script.tinyppi/
+script.bald.processinfo/
 ├── addon.xml                  Add-on manifest (version, dependencies)
 ├── main.py                    Script entry point: argument dispatch, handover
 ├── icon.png, fanart.png       Branding (see LICENSE-ASSETS)
@@ -76,7 +76,7 @@ script.tinyppi/
 |---|---|
 | `constants.py` | Names shared everywhere, free of Kodi imports (add-on id, Home window id, handover property names, notification messages). |
 | `settings.py` | One cached `xbmcaddon.Addon` handle per interpreter, renewed only when the stored settings file changes (one `stat` per call instead of a ~100 KB XML parse). |
-| `log.py` | Tagged logging: `TinyPPI: …` and `TinyPPI [area]: …`. `FORCE_DEBUG` raises debug lines to INFO for local testing; `redacted()` takes share credentials out of paths before they are logged. |
+| `log.py` | Tagged logging: `BaldPI: …` and `BaldPI [area]: …`. `FORCE_DEBUG` raises debug lines to INFO for local testing; `redacted()` takes share credentials out of paths before they are logged. |
 | `utils.py` | Home-window helpers, InfoLabel reads (`info`, `cond`) inside a `read_pass`, change-only property writes, the `ChangeHighlighter`, offset parsing, the effective HDR type. |
 | `helpers.py` | Frame-rate formatting, the video layer's readings (the time stamp on screen, `cur vpts` in `/sys/class/video/vframe_states`, the pictures shown, `toggle_count` in `/sys/class/media-configs/video`, and the frames the hardware decoder put out, `frame count` in `/sys/class/vdec/vdec_status`) and `FrameTally`, which counts the frames the time stamp went past without a picture as a drop rate and a total; a second in which the decoder put out clearly fewer frames than the time stamp went past is not judged, as the stream itself left pictures out (VC-1 in black or still scenes). |
 | `maps.py` | Lookup tables: video/audio/subtitle codec names, codec logos, HDR logos, IMAX logos, channel layouts and speaker labels. Language names come from `resources/data/languages.json`. |
@@ -103,9 +103,9 @@ script.tinyppi/
 | `mediasource.py` | The *Media source* row: release type, container and size, or the stream transport. |
 | `imax.py` | IMAX / IMAX Enhanced detection by release name and title lists. |
 | `bars.py` | Black bars measured from one captured frame, and `BarTracker`, which decides what a run of frames proves. Free of Kodi imports. |
-| `framing.py` | The widest aspect ratio the playing title has shown, followed on the bar scanner's thread and published as `TinyPPI.WidestAspect`; `properties.py` lights the IMAX mark while the picture is taller. |
-| `barscan.py` | The service thread that captures the video (`xbmc.RenderCapture`), feeds `bars.py` and publishes the confirmed bars as the Home property `TinyPPI.MeasuredBars`; idle with the `measure_aspect_ratio` setting off (it is on by default) and on builds that cannot capture. |
-| `fpsdrop.py` | The service thread that, once a second while a video plays, reads the time stamp on screen and the pictures shown (the count before and after, so both belong to one picture) and the frames decoded, feeds `FrameTally` and publishes the drop rate and the frames lost since the title started as the Home property `TinyPPI.FpsDrop` (`rate\|total`); empty off Amlogic hardware. |
+| `framing.py` | The widest aspect ratio the playing title has shown, followed on the bar scanner's thread and published as `BaldPI.WidestAspect`; `properties.py` lights the IMAX mark while the picture is taller. |
+| `barscan.py` | The service thread that captures the video (`xbmc.RenderCapture`), feeds `bars.py` and publishes the confirmed bars as the Home property `BaldPI.MeasuredBars`; idle with the `measure_aspect_ratio` setting off (it is on by default) and on builds that cannot capture. |
+| `fpsdrop.py` | The service thread that, once a second while a video plays, reads the time stamp on screen and the pictures shown (the count before and after, so both belong to one picture) and the frames decoded, feeds `FrameTally` and publishes the drop rate and the frames lost since the title started as the Home property `BaldPI.FpsDrop` (`rate\|total`); empty off Amlogic hardware. |
 
 ### `resources/lib/service/`
 
@@ -118,7 +118,7 @@ script.tinyppi/
 
 | Module | Purpose |
 |---|---|
-| `overlay.py` | The overlay dialog, its 100 ms update loop, positioning, and the entry points `open_tinyppi()` / `open_dialog_mode()` with their pre-flight checks. |
+| `overlay.py` | The overlay dialog, its 100 ms update loop, positioning, and the entry points `open_baldpi()` / `open_dialog_mode()` with their pre-flight checks. |
 | `mode_select.py` | The VS10 dialog window (the switching itself is in `core/vs10.py`). |
 | `dialog_layout.py` | Geometry and button branches of the three dialog layouts — shared with `tools/gen_dialog_skins.py`. |
 | `dvmetadata.py` | The metadata view windows (list and single section). |
@@ -166,7 +166,7 @@ script.tinyppi/
 | `js/core.js` | Connection, token (header only) and read session, SSE stream and delta application, foldable panels. |
 | `js/dashboard.js` | Tabs, the bar, dialogs, VS10 buttons, reports. |
 | `js/start.js` | Starts the page: localized strings, the first tab, the stream. |
-| `js/live-panels.js` | The now-playing card, the overview's key, figures and events; builds the cards and hands out the two below through `TinyPPI.panels`. |
+| `js/live-panels.js` | The now-playing card, the overview's key, figures and events; builds the cards and hands out the two below through `BaldPI.panels`. |
 | `js/live-details.js` | What a title's details page is drawn from: facts, cast and crew cards, related titles, rating shields and awards. |
 | `js/live-charts.js` | The luminance chart with its ranges, and the history it is drawn from (`/api/history`). |
 | `js/live-remote.js` | The remote in the player card under the overview: transport row, the audio and subtitle offsets, and the track pickers. |
@@ -188,11 +188,11 @@ script.tinyppi/
 
 | File | View |
 |---|---|
-| `script-tinyppi-main.xml` | The overlay |
-| `script-tinyppi-dv-metadata.xml` | The Dolby Vision metadata view |
-| `script-tinyppi-dialog.xml` | VS10 dialog, *Dialog* layout (maintained by hand) |
-| `script-tinyppi-dialog-bar.xml` | VS10 dialog, *Bar* layout (generated) |
-| `script-tinyppi-dialog-single.xml` | VS10 dialog, *Single button* layout (generated) |
+| `script-baldpi-main.xml` | The overlay |
+| `script-baldpi-dv-metadata.xml` | The Dolby Vision metadata view |
+| `script-baldpi-dialog.xml` | VS10 dialog, *Dialog* layout (maintained by hand) |
+| `script-baldpi-dialog-bar.xml` | VS10 dialog, *Bar* layout (generated) |
+| `script-baldpi-dialog-single.xml` | VS10 dialog, *Single button* layout (generated) |
 
 ---
 
@@ -230,13 +230,13 @@ Threads inside the service:
 Importing the overlay modules in a fresh interpreter costs noticeable time.
 The service has them loaded, so `main.py` asks it to open the view:
 
-1. The service sets `TinyPPI.Service = 1` on the Home window at start.
-2. A launch writes a unique token (`view:pid:time`) into `TinyPPI.OpenRequest`
-   and sends `NotifyAll(script.tinyppi,open_overlay)` (or `open_dialog`).
+1. The service sets `BaldPI.Service = 1` on the Home window at start.
+2. A launch writes a unique token (`view:pid:time`) into `BaldPI.OpenRequest`
+   and sends `NotifyAll(script.bald.processinfo,open_overlay)` (or `open_dialog`).
 3. The service's monitor receives `Other.open_overlay` from sender
-   `script.tinyppi`, copies the request token to `TinyPPI.OpenAck`, clears the
+   `script.bald.processinfo`, copies the request token to `BaldPI.OpenAck`, clears the
    request and runs the view on its own thread.
-4. The launch polls `TinyPPI.OpenAck` every 10 ms for up to 750 ms. On a match
+4. The launch polls `BaldPI.OpenAck` every 10 ms for up to 750 ms. On a match
    it exits; otherwise it writes `-` (withdrawn) into the request — so a late
    service does not open a second view — and opens the view itself.
 
@@ -270,39 +270,39 @@ once per pass even when several rows use it.
 
 ## Home-window properties
 
-TinyPPI publishes its state on the Home window (id 10000). Skins and other
+BaldPI publishes its state on the Home window (id 10000). Skins and other
 add-ons may read them.
 
 **State**
 
 | Property | Meaning |
 |---|---|
-| `TinyPPI.Service` | `1` while the service runs. |
-| `TinyPPI.OpenRequest` / `TinyPPI.OpenAck` | Launch handover. |
-| `TinyPPI.Running` | `true` while a TinyPPI view is open. |
-| `TinyPPI.Active` | `true` while the overlay itself is visible. |
-| `TinyPPI.DialogMode` | `true` while the VS10 dialog is open. |
-| `TinyPPI.DialogPlaced` | `1` once the VS10 dialog panel has been positioned. |
-| `TinyPPI.HdrType` | Source format: empty (SDR), `hdr10`, `hdr10plus`, `hlg`, `dolbyvision`. |
-| `TinyPPI.EffectiveHdrType` | The type the layout follows (differs during VS10 conversion). |
-| `TinyPPI.Hdr10PlusPresent` | `1` for a Dolby Vision source carrying HDR10+. |
-| `TinyPPI.ShowChannelIcon` | `1` when the channel graphic is enabled for the current type. |
-| `TinyPPI.Filename`, `TinyPPI.ShowL5Icon`, `TinyPPI.ShowLine`, `TinyPPI.ShowHeaderTitle`, `TinyPPI.ShowHeaderIcon` | Overlay content switches. |
-| `TinyPPI.UnitLabel` | The brightness unit text. |
-| `TinyPPI.MetadataSectionView` | Set while the metadata view shows a single section. |
-| `TinyPPI.SplashActive`, `TinyPPI.SplashVisible`, `TinyPPI.SplashStartVisible`, `TinyPPI.SplashOsdVisible`, `TinyPPI.SplashTinyPPIVisible`, `TinyPPI.SplashConverting` … | Codec-logo controller state. |
-| `TinyPPI.FontsReady` / `TinyPPI.FontsFailed` | Font registration marks. |
+| `BaldPI.Service` | `1` while the service runs. |
+| `BaldPI.OpenRequest` / `BaldPI.OpenAck` | Launch handover. |
+| `BaldPI.Running` | `true` while a BaldPI view is open. |
+| `BaldPI.Active` | `true` while the overlay itself is visible. |
+| `BaldPI.DialogMode` | `true` while the VS10 dialog is open. |
+| `BaldPI.DialogPlaced` | `1` once the VS10 dialog panel has been positioned. |
+| `BaldPI.HdrType` | Source format: empty (SDR), `hdr10`, `hdr10plus`, `hlg`, `dolbyvision`. |
+| `BaldPI.EffectiveHdrType` | The type the layout follows (differs during VS10 conversion). |
+| `BaldPI.Hdr10PlusPresent` | `1` for a Dolby Vision source carrying HDR10+. |
+| `BaldPI.ShowChannelIcon` | `1` when the channel graphic is enabled for the current type. |
+| `BaldPI.Filename`, `BaldPI.ShowL5Icon`, `BaldPI.ShowLine`, `BaldPI.ShowHeaderTitle`, `BaldPI.ShowHeaderIcon` | Overlay content switches. |
+| `BaldPI.UnitLabel` | The brightness unit text. |
+| `BaldPI.MetadataSectionView` | Set while the metadata view shows a single section. |
+| `BaldPI.SplashActive`, `BaldPI.SplashVisible`, `BaldPI.SplashStartVisible`, `BaldPI.SplashOsdVisible`, `BaldPI.SplashBaldPIVisible`, `BaldPI.SplashConverting` … | Codec-logo controller state. |
+| `BaldPI.FontsReady` / `BaldPI.FontsFailed` | Font registration marks. |
 
 **Colors** — one `AARRGGBB` property per color setting, for example:
 
-`TinyPPI.BackgroundColor`, `TinyPPI.GlobalBackgroundColor`, `TinyPPI.TitleColor`,
-`TinyPPI.HeaderColor`, `TinyPPI.DescriptionColor`, `TinyPPI.OutputColor`,
-`TinyPPI.OutputChangedColor`, `TinyPPI.FilenameColor`, `TinyPPI.FpsColor`,
-`TinyPPI.UnitColor`, `TinyPPI.AccentColor`, `TinyPPI.IconColor`,
-`TinyPPI.HeaderIconColor`, `TinyPPI.ProgressColor`, `TinyPPI.LineColor`,
-`TinyPPI.ConvertYesColor`, `TinyPPI.ConvertNoColor`, `TinyPPI.FelColor`,
-`TinyPPI.MelColor`, `TinyPPI.Metadata…Color` (12), `TinyPPI.Dialog…Color` (8),
-`TinyPPI.Channel…Color` (3) and `TinyPPI.Splash{Start,Osd,Tinyppi}{Bg,Video,Audio,Divider,ConvertDot,Fel,Mel,Dv}Color`.
+`BaldPI.BackgroundColor`, `BaldPI.GlobalBackgroundColor`, `BaldPI.TitleColor`,
+`BaldPI.HeaderColor`, `BaldPI.DescriptionColor`, `BaldPI.OutputColor`,
+`BaldPI.OutputChangedColor`, `BaldPI.FilenameColor`, `BaldPI.FpsColor`,
+`BaldPI.UnitColor`, `BaldPI.AccentColor`, `BaldPI.IconColor`,
+`BaldPI.HeaderIconColor`, `BaldPI.ProgressColor`, `BaldPI.LineColor`,
+`BaldPI.ConvertYesColor`, `BaldPI.ConvertNoColor`, `BaldPI.FelColor`,
+`BaldPI.MelColor`, `BaldPI.Metadata…Color` (12), `BaldPI.Dialog…Color` (8),
+`BaldPI.Channel…Color` (3) and `BaldPI.Splash{Start,Osd,baldpi}{Bg,Video,Audio,Divider,ConvertDot,Fel,Mel,Dv}Color`.
 
 ---
 
@@ -310,7 +310,7 @@ add-ons may read them.
 
 | Notification | Reaction |
 |---|---|
-| `Other.open_overlay` / `Other.open_dialog` (sender `script.tinyppi`) | Open the view in the service. |
+| `Other.open_overlay` / `Other.open_dialog` (sender `script.bald.processinfo`) | Open the view in the service. |
 | `GUI.OnSkinLoaded` | Re-register the fonts (on a thread, after 1 s). |
 | `Player.OnAVStart` | Start the codec-logo controller if any situation is enabled; tell the drop counter to count nothing for 3 s while the picture settles. |
 | `VideoLibrary.OnUpdate` / `OnRemove` | Mark the dashboard lists changed; drops are coalesced (2 s quiet, at most 10 s). |
@@ -329,7 +329,7 @@ add-ons may read them.
   IPv6 and IPv4; `0.0.0.0` where IPv6 is unavailable) with per-address (16;
   beyond the home network per IPv6 /64) and total (48) connection caps and
   six SSE stream slots.
-- The token is only read from the `X-TinyPPI-Token` header; the stream and
+- The token is only read from the `X-BaldPI-Token` header; the stream and
   pictures use a read session cookie bought with it (`POST /api/session`).
 - One `Producer` thread builds snapshots only while a stream watches or a
   `/api/state` request waits; otherwise it only samples the session history
@@ -349,7 +349,7 @@ Details: [Web Dashboard](Web-Dashboard), [Dashboard HTTP API](Dashboard-HTTP-API
 service lives all session, so a handle kept forever would never see changes,
 and a fresh one per read would cost a parse several times a second.
 `core.settings.addon()` keeps one handle and replaces it only when the stamp
-(mtime, size, inode) of `addon_data/script.tinyppi/settings.xml` changes.
+(mtime, size, inode) of `addon_data/script.bald.processinfo/settings.xml` changes.
 
 ---
 
@@ -357,7 +357,7 @@ and a fresh one per read would cost a parse several times a second.
 
 | Path | Content | Invalidation |
 |---|---|---|
-| `addon_data/script.tinyppi/scaled_images/` | Codec logos scaled to their on-screen size | Named after source content, target size and scaler version; stale files pruned by the warm-up after updates. |
+| `addon_data/script.bald.processinfo/scaled_images/` | Codec logos scaled to their on-screen size | Named after source content, target size and scaler version; stale files pruned by the warm-up after updates. |
 
 Everything else (library lists, side-data parses, title index, size stats) is
 held in memory only.
@@ -370,7 +370,7 @@ After the service script returns, Kodi waits — without a timeout — for every
 interpreter thread, and raises `SystemExit` after five seconds. The service
 therefore:
 
-1. clears `TinyPPI.Service` (no more handovers),
+1. clears `BaldPI.Service` (no more handovers),
 2. stops the dashboard with a single 3 s deadline for all threads, hanging up
    idle keep-alive connections and sending open streams a `bye` frame,
 3. stops the bar scanner and waits up to 2 s for its current frame,

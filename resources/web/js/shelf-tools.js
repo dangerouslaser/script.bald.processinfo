@@ -55,7 +55,7 @@ const SORTS = {
    the first and the shortest.  Either can be turned round. */
 const FALLING = new Set(["year", "rating", "added"]);
 /* Where each wall's order is kept between visits, as "year" or "year:down". */
-const ORDER_KEY = "tinyppi.order.";
+const ORDER_KEY = "baldpi.order.";
 
 /* The sort and the filters for one wall, drawn into *box*: *shelf* is what
    its order is kept under, *sorts* names the orders it offers ("title"

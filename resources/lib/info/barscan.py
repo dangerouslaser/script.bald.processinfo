@@ -101,7 +101,7 @@ class BarScanner(threading.Thread):
     """Capture, measure and publish until ``stop`` is called."""
 
     def __init__(self) -> None:
-        super().__init__(name="TinyPPI-bars", daemon=True)
+        super().__init__(name="BaldPI-bars", daemon=True)
         self._stopping = threading.Event()
         self._tracker = BarTracker()
         # Rides along on this thread: the widest framing of the title, for

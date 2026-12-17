@@ -2,7 +2,7 @@
    Copyright (c) 2026 U3knOwn */
 
 /* ---------------------------------------------------------------------------
-   TinyPPI dashboard -- the chrome both pages share.
+   BaldPI dashboard -- the chrome both pages share.
 
    Palette, page shell, cards, shared empty states, the toast and the token
    dialog.  Live-player components and page-specific layouts live in their
@@ -13,7 +13,7 @@
    dark room next to a projector, so there is nothing here for a lit one.
 
    The tokens below are the plain dark theme, which is also what a viewer who
-   has never chosen gets.  They are the TinyPPI app's own dark scheme (see
+   has never chosen gets.  They are the BaldPI app's own dark scheme (see
    ui/theme in the app), so the page a browser opens on a box and the phone
    held next to it read as one thing: the same ground, the same cards one step
    up from it, the same hairline round them and the same accent.  The other

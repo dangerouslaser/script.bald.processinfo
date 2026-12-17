@@ -1,6 +1,6 @@
-# The TinyPPI Overlay
+# The BaldPI Overlay
 
-The overlay is TinyPPI's main view: a panel over the fullscreen picture that
+The overlay is BaldPI's main view: a panel over the fullscreen picture that
 lists what the player, the Amlogic driver and the stream's side data report,
 refreshed ten times a second.
 
@@ -35,10 +35,10 @@ playback** (see [Launching and Keymaps](Launching-and-Keymaps)).
 
 | Key | Action |
 |---|---|
-| **Back**, **Esc** | Close TinyPPI. |
+| **Back**, **Esc** | Close BaldPI. |
 | **OK** | On a Dolby Vision source with **Settings → DV metadata → Dolby Vision metadata view** on: switch to the [Dolby Vision metadata view](Dolby-Vision-Metadata-View). Otherwise nothing. |
 | **Arrows** | With **Settings → General → Move with the arrow keys** on: move the overlay 10 px per press (kept on screen, not saved). Otherwise nothing. |
-| **Launch key again** | Close TinyPPI (toggle). |
+| **Launch key again** | Close BaldPI (toggle). |
 
 The overlay closes by itself when:
 
@@ -75,7 +75,7 @@ frames of a title the layout may switch once from SDR to the right one.
 | **Video stream** | `3840x2160p 23.976FPS` | The decoded stream: width × height, scan type and frame rate. |
 | **Pixel format** | `10-bit (YUV 4:2:2)` | The output pixel format of the Amlogic video path (`amlogic.pixformat`). The detail `(DV Tunnel)` appears when the Dolby Vision driver runs tunnelled IPT (`dolby_vision_mode` = 1) over an 8-bit RGB link — the TV-LED Dolby Vision carriage. |
 | **Bit depth** | `12-bit` | The *source* bit depth: 12-bit for a Dolby Vision full enhancement layer (FEL), 10-bit for any other HDR format, 8-bit for SDR. |
-| **Aspect ratio** | `2.39:1 (IMAX)` | The aspect ratio of the **visible picture**. Kodi reports the coded frame (a letterboxed 2.39 film reads 1.78); TinyPPI computes the ratio inside the black bars and snaps it to the nearest standard ratio within 2 %. The bars come from the Dolby Vision RPU (L5), or, with **Measure the aspect ratio from the picture** on, from the picture itself for every format (see [Measured aspect ratio](#measured-aspect-ratio)). Detail, where the framing is known (measured on a CoreELEC canary build, or bars declared by L5): the format's common name when the ratio is a standard one — `Movietone` (1.19), `4:3` (1.33), `Academy` (1.37), `VistaVision` (1.50), `16:10` (1.60), `European widescreen` (1.66), `16:9` (1.78), `Cinema widescreen` (1.85), `Univisium` (2.00), `70 mm` (2.20), `Scope` (2.35 and 2.39), `CinemaScope` (2.55 and 2.66), `Cinerama` (2.59), `Ultra Panavision` (2.76) — or, in its place, `IMAX` or `IMAX Enhanced` [while a recognised film plays an IMAX scene](#the-imax-mark-during-an-imax-scene) (see [IMAX Detection](IMAX-Detection)). Where it is not known there is no format name, and `IMAX` / `IMAX Enhanced` stays for the whole runtime of a recognised film. |
+| **Aspect ratio** | `2.39:1 (IMAX)` | The aspect ratio of the **visible picture**. Kodi reports the coded frame (a letterboxed 2.39 film reads 1.78); BaldPI computes the ratio inside the black bars and snaps it to the nearest standard ratio within 2 %. The bars come from the Dolby Vision RPU (L5), or, with **Measure the aspect ratio from the picture** on, from the picture itself for every format (see [Measured aspect ratio](#measured-aspect-ratio)). Detail, where the framing is known (measured on a CoreELEC canary build, or bars declared by L5): the format's common name when the ratio is a standard one — `Movietone` (1.19), `4:3` (1.33), `Academy` (1.37), `VistaVision` (1.50), `16:10` (1.60), `European widescreen` (1.66), `16:9` (1.78), `Cinema widescreen` (1.85), `Univisium` (2.00), `70 mm` (2.20), `Scope` (2.35 and 2.39), `CinemaScope` (2.55 and 2.66), `Cinerama` (2.59), `Ultra Panavision` (2.76) — or, in its place, `IMAX` or `IMAX Enhanced` [while a recognised film plays an IMAX scene](#the-imax-mark-during-an-imax-scene) (see [IMAX Detection](IMAX-Detection)). Where it is not known there is no format name, and `IMAX` / `IMAX Enhanced` stays for the whole runtime of a recognised film. |
 | **Decoder** | `AML-H.265 (HW)` | Decoder family (`AML-` Amlogic hardware decoder, `FF-` FFmpeg) and codec, with `HW`/`SW` as detail. |
 | **Decode method** | `Hardware` | Whether the video is decoded in hardware or software. |
 
@@ -84,7 +84,7 @@ frames of a title the layout may switch once from SDR to the right one.
 Dolby Vision declares its black bars in the RPU (L5). Everything else —
 HDR10, HDR10+, HLG, SDR — carries no such information, so a letterboxed film
 reads as its 16:9 frame. With **Measure the aspect ratio from the picture**
-on (see [Settings Reference](Settings-Reference)), TinyPPI finds the bars in
+on (see [Settings Reference](Settings-Reference)), BaldPI finds the bars in
 the picture itself, **for every format, Dolby Vision with L5 included**. The
 setting is **on by default**. With it off, the row shows
 the ratio from L5 where present, Kodi's otherwise. With it on:
@@ -112,7 +112,7 @@ the ratio from L5 where present, Kodi's otherwise. With it on:
   completely black frame changes nothing.
 - **A film that opens up in the dark is followed too.** A dark IMAX scene
   lights nothing where the bars were, but the picture there is no longer
-  their flat black. TinyPPI remembers the black of the title's bars (0 or
+  their flat black. BaldPI remembers the black of the title's bars (0 or
   16, as the frame shows it) and takes anything above it for picture. This
   is the weaker proof: it only counts for a framing that is taller than the
   current one, makes a standard film ratio, and lasts half a second.
@@ -169,7 +169,7 @@ carries, and so does the L5 letterbox on the web dashboard.
 | Row | Example | Source and meaning |
 |---|---|---|
 | **Input** | `Dolby Vision Profile 7.6 FEL` | The source format. Dolby Vision shows its profile and compatibility ID with an **FEL**/**MEL** tag (colored by the *FEL tag* / *MEL tag* colors); HDR10+ shows its profile (`HDR10+ Profile B`); otherwise `HDR10`, `HLG` or `SDR`. |
-| **Converting** | ✔ `→  HDR10` / ✘ | Whether the VS10 engine is converting the source right now, and to what (`→ DV Profile 8.1`, `→ HDR10`, `→ SDR`). Green check = conversion active, red cross = passthrough. Read from the driver's EOTF field, so it is correct whether the switch came from TinyPPI, a keymap or CoreELEC's own settings. |
+| **Converting** | ✔ `→  HDR10` / ✘ | Whether the VS10 engine is converting the source right now, and to what (`→ DV Profile 8.1`, `→ HDR10`, `→ SDR`). Green check = conversion active, red cross = passthrough. Read from the driver's EOTF field, so it is correct whether the switch came from BaldPI, a keymap or CoreELEC's own settings. |
 | **Bitrate** | `48.3 Mb/s (52.1)` | Average video bitrate, with the live bitrate as detail. |
 | **Mode** | `DV` / `HDR10` / `SDR` | First field of `amlogic.eoft_gamut`: the transfer the HDMI output is signalling. |
 | **Color gamut** | `BT2020` | Second field of `amlogic.eoft_gamut`: the color space signalled to the display. |
@@ -196,7 +196,7 @@ carries, and so does the L5 letterbox on the web dashboard.
 
 | Row | Example | Meaning |
 |---|---|---|
-| **In / drop / out** | `024 - 001 = 23 FPS (Σ 37)` | Input frame rate (Kodi's rate rounded to a whole frame: 23.976 reads `024`), frames dropped per second, and the resulting output rate; in parentheses, in the **Detail** color, the frames dropped since the title started. Counted from the video layer itself, which Kodi's own drop / skip counters do not see: once a second the service reads the time stamp of the picture on screen and the count of pictures shown; the frames the time stamp went past without a picture of their own were skipped. A picture left on screen a little longer (a stall) is no drop, and neither are pictures the stream itself leaves out (VC-1 does in black or still scenes): a second in which the hardware decoder put out clearly fewer frames than the time stamp went past is not counted. This runs for the whole title whether or not TinyPPI is open. Paused, buffering and fast-forward / rewind time is not counted, and when a title starts, after a seek, a chapter skip or the end of a pause nothing is counted for 3 s while the picture settles (the drop reads `000`, the total stays). A seek is recognised by Kodi's announcement or by the play time jumping, whichever comes first; as the announcement can come late, each reading is counted one second after it was taken. A new title starts at 0. Without the layer's readings (non-Amlogic hardware, or a driver without `/sys/class/video/vframe_states`, `/sys/class/media-configs/video` and `/sys/class/vdec/vdec_status`) the drop reads `000` and the total is not shown. |
+| **In / drop / out** | `024 - 001 = 23 FPS (Σ 37)` | Input frame rate (Kodi's rate rounded to a whole frame: 23.976 reads `024`), frames dropped per second, and the resulting output rate; in parentheses, in the **Detail** color, the frames dropped since the title started. Counted from the video layer itself, which Kodi's own drop / skip counters do not see: once a second the service reads the time stamp of the picture on screen and the count of pictures shown; the frames the time stamp went past without a picture of their own were skipped. A picture left on screen a little longer (a stall) is no drop, and neither are pictures the stream itself leaves out (VC-1 does in black or still scenes): a second in which the hardware decoder put out clearly fewer frames than the time stamp went past is not counted. This runs for the whole title whether or not BaldPI is open. Paused, buffering and fast-forward / rewind time is not counted, and when a title starts, after a seek, a chapter skip or the end of a pause nothing is counted for 3 s while the picture settles (the drop reads `000`, the total stays). A seek is recognised by Kodi's announcement or by the play time jumping, whichever comes first; as the announcement can come late, each reading is counted one second after it was taken. A new title starts at 0. Without the layer's readings (non-Amlogic hardware, or a driver without `/sys/class/video/vframe_states`, `/sys/class/media-configs/video` and `/sys/class/vdec/vdec_status`) the drop reads `000` and the total is not shown. |
 | **Processor** | `34% \| 12 \| 08 \| 15 \| 10` | Average CPU load, then the load of each core. |
 | **Temperature** | `61 °C` + bar | CPU temperature with a bar scaled to 0–110 °C (32–230 °F). |
 | **Memory usage** | `42%` + bar | System memory in use. |
@@ -274,7 +274,7 @@ not just Dolby Vision. See
 The readings themselves are polled every 100 ms whatever the highlight duration
 is, so no change is missed; a short duration only makes it harder to see.
 
-Both settings live under **Settings → TinyPPI overlay → Changed values**; the
+Both settings live under **Settings → BaldPI overlay → Changed values**; the
 metadata view has its own pair under **Settings → DV metadata**.
 
 ### The IMAX mark during an IMAX scene
@@ -290,7 +290,7 @@ drawn in the **Changed values** color (see
   taller** (1.90, 1.78, 1.43). A film that is 1.90:1 all through shows the
   mark all through.
 - A picture clearly taller than the title's regular framing counts too.
-  For that TinyPPI follows the aspect ratio all through playback, overlay
+  For that BaldPI follows the aspect ratio all through playback, overlay
   open or not, and remembers the **widest** one the title has shown for at
   least one second. A ratio that is not a standard film ratio has to last
   three seconds, so a stray reading during a fade or a studio logo is not

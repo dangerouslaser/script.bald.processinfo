@@ -50,7 +50,7 @@ _URL = "https://api.mdblist.com/{provider}/movie/{ident}?apikey={key}"
 _CHART_URL = "https://mdblist.com/lists/snoak/imdb-top-250-movies/json"
 # The add-on names itself: the front MDBList stands behind turns away
 # Python's own User-Agent (and none at all) with a 403 of its own.
-_AGENT = "script.tinyppi (Kodi add-on)"
+_AGENT = "script.bald.processinfo (Kodi add-on)"
 _TIMEOUT = 10.0
 # A film's answer is a few kilobytes, the chart some forty; anything past
 # this is neither.
@@ -245,7 +245,7 @@ def fetch_chart() -> tuple[dict[str, int], float]:
 
 def _in_background(work: Callable[[], None]) -> None:
     """Run *work* on a thread of its own, which does not hold up Kodi's exit."""
-    threading.Thread(target=work, name="TinyPPI MDBList", daemon=True).start()
+    threading.Thread(target=work, name="BaldPI MDBList", daemon=True).start()
 
 
 def _wanted(key: str, ids: Mapping[str, str]) -> _Wanted:

@@ -98,7 +98,7 @@ def test_what_mdblist_brought_for_a_film_is_logged_with_what_could_not_be_read(m
     monkeypatch.setattr(mdblist, "_answer", lambda url: JAWS)
     fetch("key", "imdb", "tt0073195")
     told = [line for _level, line in xbmc.LOG if "MDBList rated imdb tt0073195" in line]
-    assert told == ["TinyPPI [web]: MDBList rated imdb tt0073195: imdb, metacritic, trakt, tomatoes, "
+    assert told == ["BaldPI [web]: MDBList rated imdb tt0073195: imdb, metacritic, trakt, tomatoes, "
                     "tmdb, letterboxd, rogerebert, mdblist; no rating from metacriticuser, myanimelist"]
     monkeypatch.setattr(mdblist, "_answer", lambda url: {"ratings": []})
     fetch("key", "imdb", "tt1")
@@ -198,7 +198,7 @@ def test_the_answer_is_read_as_json(monkeypatch, body, answer):
     assert mdblist._answer("https://api.mdblist.com/x") == answer
     # Named as the add-on: MDBList's front turns Python's own name away.
     assert seen == {"url": "https://api.mdblist.com/x", "timeout": mdblist._TIMEOUT,
-                    "accept": "application/json", "agent": "script.tinyppi (Kodi add-on)"}
+                    "accept": "application/json", "agent": "script.bald.processinfo (Kodi add-on)"}
     assert response.asked == mdblist._BIGGEST
 
 

@@ -24,39 +24,39 @@ _READING_GAP_RE = re.compile(r"(\s{2,}|\s+[|l]\s+)")
 
 # Home-window (10000) properties for the overlay state, shared by overlay.py
 # and mode_select.py.
-PROP_RUNNING     = "TinyPPI.Running"
-PROP_ACTIVE      = "TinyPPI.Active"
-PROP_DIALOG_MODE = "TinyPPI.DialogMode"
+PROP_RUNNING     = "BaldPI.Running"
+PROP_ACTIVE      = "BaldPI.Active"
+PROP_DIALOG_MODE = "BaldPI.DialogMode"
 
 # The output type the overlay layout follows (see
 # info.publish.publish_hdr_type).
-PROP_EFFECTIVE_HDR_TYPE = "TinyPPI.EffectiveHdrType"
+PROP_EFFECTIVE_HDR_TYPE = "BaldPI.EffectiveHdrType"
 
 # Whether the stream carries HDR10+ metadata.  A Dolby Vision title with an
 # ST 2094-40 payload next to its RPU is a hybrid grade the driver cannot
 # convert with VS10 (issue #71), so the dialog and dashboard hide the modes.
-PROP_HDR10PLUS_PRESENT = "TinyPPI.Hdr10PlusPresent"
+PROP_HDR10PLUS_PRESENT = "BaldPI.Hdr10PlusPresent"
 
 # "true" while the decoder converts the Dolby Vision profile (4/7 -> 8.1 on
 # S5 / S928X, the enhancement layer dropped); drives the Converting icon.
-PROP_DV_CONVERTED = "TinyPPI.DvConverted"
+PROP_DV_CONVERTED = "BaldPI.DvConverted"
 
 # The black bars measured from the picture, as ``L | R | T | B`` in coded
 # pixels; empty while nothing is confirmed (see info.barscan).
-PROP_MEASURED_BARS = "TinyPPI.MeasuredBars"
+PROP_MEASURED_BARS = "BaldPI.MeasuredBars"
 
 # "1" once this Kodi build has delivered a frame of the video, so the bars
 # can be measured at all (the CoreELEC canary builds; see info.barscan).
-PROP_CAN_MEASURE = "TinyPPI.CanMeasure"
+PROP_CAN_MEASURE = "BaldPI.CanMeasure"
 
 # The widest aspect ratio the playing title has shown so far, e.g. ``2.39``;
 # empty until one has lasted (see info.framing).
-PROP_WIDEST_ASPECT = "TinyPPI.WidestAspect"
+PROP_WIDEST_ASPECT = "BaldPI.WidestAspect"
 
 # The frames the video driver drops, as ``rate|total`` (frames per second
 # now, frames since the title started); empty while no video plays or the
 # video layer's frame count cannot be read (see info.fpsdrop).
-PROP_FPS_DROP = "TinyPPI.FpsDrop"
+PROP_FPS_DROP = "BaldPI.FpsDrop"
 
 
 # Per-pass read caches, one per thread (the overlay and the metadata view
@@ -96,7 +96,7 @@ class read_pass:
 
 
 def home_window() -> xbmcgui.Window:
-    """Return the Home window (10000), where TinyPPI publishes its state.
+    """Return the Home window (10000), where BaldPI publishes its state.
 
     A window lookup takes Kodi's GUI lock, so inside a ``read_pass`` one
     handle is shared.  It is never kept beyond the pass: Kodi recreates its
@@ -508,6 +508,6 @@ def log_refresh_failure(view: str, exc: Exception) -> None:
 
 
 def clear_overlay_state(home: PropertyTarget) -> None:
-    """Clear the Home-window properties that mark TinyPPI as open."""
+    """Clear the Home-window properties that mark BaldPI as open."""
     for prop in (PROP_RUNNING, PROP_ACTIVE, PROP_DIALOG_MODE):
         home.clearProperty(prop)

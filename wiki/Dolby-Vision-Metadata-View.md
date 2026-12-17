@@ -9,7 +9,7 @@ with the picture.
 
 ## Opening it
 
-1. Play a **Dolby Vision** title and open the [TinyPPI overlay](The-TinyPPI-Overlay).
+1. Play a **Dolby Vision** title and open the [BaldPI overlay](The-BaldPI-Overlay).
 2. Press **OK**.
 
 The view has to be allowed under **Settings → DV metadata → Dolby Vision
@@ -26,10 +26,10 @@ Dolby Vision side data to show.
 | **Up / Down** | Jump to the previous / next section | Scroll through the section |
 | **Page Up / Page Down** | Jump by section | Scroll |
 | **OK** | Open the section under the cursor on its own | — |
-| **Back** | Return to the TinyPPI overlay | Return to the list, on the same section |
-| **Stop** | Close TinyPPI | Close TinyPPI |
+| **Back** | Return to the BaldPI overlay | Return to the list, on the same section |
+| **Stop** | Close BaldPI | Close BaldPI |
 
-**Back** on the overlay itself closes TinyPPI, as always. The hint line at the
+**Back** on the overlay itself closes BaldPI, as always. The hint line at the
 bottom of the view names the keys for the level you are on.
 
 Windows never nest: each level closes before the next opens, so **Back** always
@@ -106,7 +106,7 @@ coefficient = int + frac / 2 ** coefficient_log2_denom
 — the arithmetic the RPU syntax itself defines. The denominator is readable in
 the **RPU** section above.
 
-The composer is also the one part of a parse that TinyPPI requests rather than
+The composer is also the one part of a parse that BaldPI requests rather than
 always builds: it runs to hundreds of coefficients, so it is read only while
 this view is open, and the overlay's own polling never pays for it.
 

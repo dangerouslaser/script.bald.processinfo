@@ -59,21 +59,21 @@ async function post(route, body) {
   try {
     const response = await fetch(route, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-TinyPPI-Token": TinyPPI.token },
+      headers: { "Content-Type": "application/json", "X-BaldPI-Token": BaldPI.token },
       body: JSON.stringify(body)
     });
     if (response.status === 401) {
-      TinyPPI.toast(T.token_bad, true);
-      TinyPPI.askToken();
+      BaldPI.toast(T.token_bad, true);
+      BaldPI.askToken();
       return false;
     }
     if (!response.ok) {
-      TinyPPI.toast(T.mark_failed, true);
+      BaldPI.toast(T.mark_failed, true);
       return false;
     }
     return true;
   } catch (_) {
-    TinyPPI.toast(T.mark_failed, true);
+    BaldPI.toast(T.mark_failed, true);
     return false;
   }
 }
@@ -199,10 +199,10 @@ async function showDetails(question, replace, turn) {
   if (!found) {
     waitingForDetails(1);
     try {
-      found = await TinyPPI.getJSON(address);
+      found = await BaldPI.getJSON(address);
       keepDetails(address, found);
     } catch (_) {
-      TinyPPI.toast(T.details_failed, true);
+      BaldPI.toast(T.details_failed, true);
       found = {};
     } finally {
       waitingForDetails(-1);
@@ -228,14 +228,14 @@ async function showDetails(question, replace, turn) {
     formats.append(chip);
   }
   el.detailsFormats.replaceChildren(formats);
-  el.detailsRatings.replaceChildren(...TinyPPI.panels.ratingGroups(found));
+  el.detailsRatings.replaceChildren(...BaldPI.panels.ratingGroups(found));
   el.detailsDescriptionTitle.textContent = T.description;
   el.detailsDescription.hidden = !(found.tagline || found.plot);
   el.detailsTagline.textContent = found.tagline || "";
   el.detailsPlot.textContent = found.plot || "";
-  el.detailsFacts.replaceChildren(...TinyPPI.panels.facts(found));
-  el.detailsCast.replaceChildren(...TinyPPI.panels.cast(found));
-  el.detailsRelated.replaceChildren(...TinyPPI.panels.related(found, openRelated));
+  el.detailsFacts.replaceChildren(...BaldPI.panels.facts(found));
+  el.detailsCast.replaceChildren(...BaldPI.panels.cast(found));
+  el.detailsRelated.replaceChildren(...BaldPI.panels.related(found, openRelated));
   tintDialog(el.detailsDialog, [el.detailsPoster, el.detailsBackdrop]);
   /* Library entries expose their actions here; the currently playing title
      opened from the overview is informational. */
@@ -377,7 +377,7 @@ function tintDialog(dialog, pictures) {
   dialog.classList.remove("tinted");
   dialog.style.removeProperty("--cover-accent-rgb");
   const picture = pictures.find((image) => !image.hidden);
-  const cover = window.TinyPPICover;
+  const cover = window.BaldPICover;
   if (!picture || !cover) return;
   const url = picture.getAttribute("src");
   cover.accent(url, picture).then((rgb) => {
@@ -389,7 +389,7 @@ function tintDialog(dialog, pictures) {
 
 /* The overview card on the live tab opens the playing title's details (see
    renderPlot in js/live-panels.js). */
-TinyPPI.openDetails = (item) =>
+BaldPI.openDetails = (item) =>
   showDetails({ title: item.title, body: { [item.kind + "id"]: item.id }, playing: item.playing });
 
 /* The details of a playing title the box hands out none for -- a broadcast,
@@ -405,16 +405,16 @@ function showSnapshotDetails({ title, media, art, playing }) {
   });
   showDetails({ title, body: {}, found, playing });
 }
-TinyPPI.openSnapshotDetails = showSnapshotDetails;
+BaldPI.openSnapshotDetails = showSnapshotDetails;
 
 /* The playing title's details, opened from the overview card, go once it is
    no longer playing: stopped, or another title started in its place.
    Details opened from a shelf carry no *playing* and are left alone; a page
    still being read is let go of, so it never opens (see showDetails). */
-TinyPPI.notePlaying = (snapshot) => {
+BaldPI.notePlaying = (snapshot) => {
   const question = detailing;
   if (!question || !question.playing) return;
-  if (TinyPPI.panels.playingKey(snapshot) === question.playing) return;
+  if (BaldPI.panels.playingKey(snapshot) === question.playing) return;
   if (el.detailsDialog.open) slideOut(el.detailsDialog);
   else detailing = null;
 };

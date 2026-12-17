@@ -1,10 +1,10 @@
-### [TinyPPI Wiki](Home)
+### [BaldPI Wiki](Home)
 
 **User guide**
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
 - [Launching and Keymaps](Launching-and-Keymaps)
-- [The TinyPPI Overlay](The-TinyPPI-Overlay)
+- [The BaldPI Overlay](The-BaldPI-Overlay)
 - [Dolby Vision Metadata View](Dolby-Vision-Metadata-View)
 - [VS10 Output Modes](VS10-Output-Modes)
 - [Codec Logos](Codec-Logos)

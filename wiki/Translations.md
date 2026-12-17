@@ -1,6 +1,6 @@
 # Translations
 
-TinyPPI's settings, overlay labels, notifications and the web dashboard are
+BaldPI's settings, overlay labels, notifications and the web dashboard are
 translated through Kodi's standard `strings.po` files.
 
 ---
@@ -43,7 +43,7 @@ Some strings are not translated on purpose:
 
 - format names in the VS10 dialog (*SDR → HDR10*, *Dolby Vision (Original)*),
 - technical values (`HDR10`, `DV`, `CMv4.0`, codec names),
-- Kodi's own strings, which TinyPPI reuses where they exist — for example
+- Kodi's own strings, which BaldPI reuses where they exist — for example
   *Player process info* (`$LOCALIZE[10116]`) and Yes/No.
 
 Placeholders such as `%s` (in *Season %s* or *%s h %s min*) must stay in the
@@ -66,7 +66,7 @@ a few settings sit among the dashboard's strings because they arrived with it.
 
 | IDs | Area |
 |---|---|
-| 32000 – 32200 | The **settings dialog**, category by category: General, TinyPPI overlay, DV metadata, codec logos, VS10 dialog, channels, the dashboard and the color picker |
+| 32000 – 32200 | The **settings dialog**, category by category: General, BaldPI overlay, DV metadata, codec logos, VS10 dialog, channels, the dashboard and the color picker |
 | 32201 – 32273 | What the add-on's own code shows: the color picker and its color names, the **overlay**'s start-up messages and labels, and the **Dolby Vision metadata view** |
 | 32274 – 32440 | The **web dashboard** (sent to the page by `resources/lib/web/strings.py`), with the dashboard's ratings and portrait settings (MDBList, WhatsOn and TMDb keys) |
 | 32494 – 32502 | The **OMDb API key** setting, the dashboard's line of every award counted and how many voted in a rating's tooltip |
@@ -85,8 +85,8 @@ under the wrong ID. Everything stays within
 1. Open the file of your language and find the string by its English `msgid`.
 2. Change its `msgstr`.
 3. Test it: copy the file into
-   `/storage/.kodi/addons/script.tinyppi/resources/language/…/strings.po` on
-   your box and restart Kodi. Use the file of the TinyPPI version installed on
+   `/storage/.kodi/addons/script.bald.processinfo/resources/language/…/strings.po` on
+   your box and restart Kodi. Use the file of the BaldPI version installed on
    the box — a file from another version may number its strings differently
    (see [How the IDs are arranged](#how-the-ids-are-arranged)).
 4. Open a pull request (or an issue with the corrected lines).
@@ -120,6 +120,6 @@ another area's block: if a block runs full, or a new settings category needs
 a block of its own, the blocks behind it are moved in one go, as in the
 regrouping after 2.14.2. Settings strings without a translation fail
 `test_settings_definition.py`. In Python, read strings with the add-on's
-`localized(<id>)` helper; in skin files use `$ADDON[script.tinyppi <id>]`;
+`localized(<id>)` helper; in skin files use `$ADDON[script.bald.processinfo <id>]`;
 for the dashboard, add the ID to `_UI_STRINGS` in
 `resources/lib/web/strings.py`.

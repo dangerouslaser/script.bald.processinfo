@@ -22,7 +22,7 @@ line there — then look up your symptom below.
 - [Too many connections](#too-many-connections)
 - [Films or series tabs are missing](#films-or-series-tabs-are-missing)
 - [Volume shows no level](#volume-shows-no-level)
-- [Resetting TinyPPI](#resetting-tinyppi)
+- [Resetting BaldPI](#resetting-baldpi)
 - [Reporting a bug](#reporting-a-bug)
 
 ---
@@ -30,13 +30,13 @@ line there — then look up your symptom below.
 ## Reading the log
 
 Kodi's log on CoreELEC is `/storage/.kodi/temp/kodi.log` (the previous
-session's is `kodi.old.log`). Every TinyPPI line starts with `TinyPPI`,
+session's is `kodi.old.log`). Every BaldPI line starts with `BaldPI`,
 optionally followed by an area in brackets:
 
 ```
-TinyPPI: mode 'dv' set via VS10 Actions -> Action(vs10.dv)
-TinyPPI [web]: dashboard listening on http://192.168.1.20:8099/
-TinyPPI [service]: KodiMonitor started
+BaldPI: mode 'dv' set via VS10 Actions -> Action(vs10.dv)
+BaldPI [web]: dashboard listening on http://192.168.1.20:8099/
+BaldPI [service]: KodiMonitor started
 ```
 
 | Area | Covers |
@@ -51,7 +51,7 @@ TinyPPI [service]: KodiMonitor started
 To filter them over SSH:
 
 ```bash
-grep TinyPPI /storage/.kodi/temp/kodi.log
+grep BaldPI /storage/.kodi/temp/kodi.log
 ```
 
 Many details are logged at **debug** level only. To see them, enable
@@ -66,22 +66,22 @@ add-on). Dashboard tokens are masked as `token=***` and share passwords as
 
 Check, in this order:
 
-1. **Is fullscreen video the active window?** TinyPPI opens only over
+1. **Is fullscreen video the active window?** BaldPI opens only over
    fullscreen playback. From the add-on browser — with the video behind a
    menu — a launch silently does nothing. Use a key mapped as described in
    [Launching and Keymaps](Launching-and-Keymaps).
 2. **Is something playing?** Paused is fine; stopped is not.
 3. **Was it already open?** The launch key toggles: a second press closes it.
-   A press while TinyPPI is still opening is dropped (*"open request dropped:
-   TinyPPI is already opening"* at debug level).
+   A press while BaldPI is still opening is dropped (*"open request dropped:
+   BaldPI is already opening"* at debug level).
 4. **Did it just close?** For 0.2 s after closing, a new press is ignored, so a
    bouncing key does not reopen it.
 5. **Is the key mapped correctly?** Test it with
-   `RunScript(script.tinyppi)` from another add-on or JSON-RPC; if that works,
+   `RunScript(script.bald.processinfo)` from another add-on or JSON-RPC; if that works,
    the keymap is the problem. After editing a keymap file, restart Kodi.
-6. **`NotifyAll` key does nothing?** `NotifyAll(script.tinyppi,open_overlay)`
+6. **`NotifyAll` key does nothing?** `NotifyAll(script.bald.processinfo,open_overlay)`
    needs the service. Check that the add-on is enabled and look for
-   `KodiMonitor started` in the log. `RunAddon(script.tinyppi)` works even
+   `KodiMonitor started` in the log. `RunAddon(script.bald.processinfo)` works even
    without the service.
 7. **Auto-hide** (**Settings → General**) set very short closes the overlay
    right after it opens.
@@ -130,7 +130,7 @@ If the skin's `Font.xml` cannot be written — for example a **read-only skin
 built into the system image** — the log says:
 
 ```
-TinyPPI [fonts]: the font entries could not be registered in …/Font.xml; not trying again until the skin or its Font.xml changes
+BaldPI [fonts]: the font entries could not be registered in …/Font.xml; not trying again until the skin or its Font.xml changes
 ```
 
 Kodi then draws the text in a fallback font. Use a skin installed from a
@@ -167,14 +167,14 @@ for the log lines of a switch.
 | Colors wrong / TV stays out of Dolby Vision after a switch | The display reset did not happen. Look for `did not move the driver's output mode -> no display reset`. Try the switch again, or stop and restart playback. |
 | HDR10 → Dolby Vision lands on SDR | The switch is staged through SDR; if it was interrupted (playback stopped, 15 s exceeded) it stays on SDR. Press the mode again. |
 | `run_mode` worked from a key, but not from the dashboard | The dashboard only accepts the modes it shows as buttons (no `sdr10`, `original_hlg`). |
-| Dolby Vision output looks washed out on a Player-LED setup | TinyPPI reads CoreELEC's *Dolby Vision LED* setting to choose IPT or tunnelled IPT. Check **CoreELEC settings → Dolby Vision** matches your TV. |
+| Dolby Vision output looks washed out on a Player-LED setup | BaldPI reads CoreELEC's *Dolby Vision LED* setting to choose IPT or tunnelled IPT. Check **CoreELEC settings → Dolby Vision** matches your TV. |
 
 ---
 
 ## Codec logos do not appear
 
 - At least one of **Show codec logos on playback start / in the video OSD / in
-  the TinyPPI overlay** must be on.
+  the BaldPI overlay** must be on.
 - **Both logos on, but no panel?** With video *and* audio logo enabled, an
   audio codec without a logo (ALAC, WAV, WMA, AIFF …) hides the whole panel.
   Turn off **Show audio codec logo** for that situation to get the video logo
@@ -207,8 +207,8 @@ short (add the year if it is a remake).
 
 ## The measured aspect ratio is missing or stuck
 
-See [Measured aspect ratio](The-TinyPPI-Overlay#measured-aspect-ratio). With
-debug logging on, the `TinyPPI [bars]` lines tell what happens:
+See [Measured aspect ratio](The-BaldPI-Overlay#measured-aspect-ratio). With
+debug logging on, the `BaldPI [bars]` lines tell what happens:
 
 | Log line | Meaning |
 |---|---|
@@ -227,7 +227,7 @@ debug logging on, the `TinyPPI [bars]` lines tell what happens:
   picture that is not centred in its frame is never confirmed.
 - **The value does not follow an unusual framing**: only the full frame
   and standard film ratios are taken from the picture (see the list under
-  [Measured aspect ratio](The-TinyPPI-Overlay#measured-aspect-ratio)); any
+  [Measured aspect ratio](The-BaldPI-Overlay#measured-aspect-ratio)); any
   other measurement is ignored, since a title card or a fade usually
   measures like that.
 - **Dolby Vision**: the measured bars come ahead of L5 in the **Aspect
@@ -307,13 +307,13 @@ setup — so no figure is displayed.
 
 ---
 
-## Resetting TinyPPI
+## Resetting BaldPI
 
 | What | How |
 |---|---|
 | One color | Pick the tile marked **(Default)** and reset its Transparency. |
-| All settings | Delete `/storage/.kodi/userdata/addon_data/script.tinyppi/settings.xml` and restart Kodi. This also creates a new dashboard token. |
-| Logo cache | Delete `…/addon_data/script.tinyppi/scaled_images/` (rebuilt on demand). |
+| All settings | Delete `/storage/.kodi/userdata/addon_data/script.bald.processinfo/settings.xml` and restart Kodi. This also creates a new dashboard token. |
+| Logo cache | Delete `…/addon_data/script.bald.processinfo/scaled_images/` (rebuilt on demand). |
 | Everything | Uninstall with *remove data*, then reinstall. |
 
 ---
@@ -322,7 +322,7 @@ setup — so no figure is displayed.
 
 Open an issue at <https://github.com/CE-Repo/script.tinyppi/issues> with:
 
-- TinyPPI version, CoreELEC version, box model and skin,
+- BaldPI version, CoreELEC version, box model and skin,
 - what you did, what you expected and what happened,
 - a **debug log** covering the problem,
 - for metadata issues: the dashboard's **Copy report** (and the metadata list)

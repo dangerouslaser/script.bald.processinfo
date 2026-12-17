@@ -1,6 +1,6 @@
 # Development and Testing
 
-How to work on TinyPPI: get the code onto a box, run the tests, regenerate
+How to work on BaldPI: get the code onto a box, run the tests, regenerate
 generated files, and prepare a release. For the code structure see
 [Architecture](Architecture).
 
@@ -10,7 +10,7 @@ generated files, and prepare a release. For the code structure see
 
 ```bash
 git clone https://github.com/CE-Repo/script.tinyppi.git
-cd script.tinyppi
+cd script.bald.processinfo
 ```
 
 Requirements on the development machine:
@@ -31,7 +31,7 @@ add-on from `addon.xml`.
    ```bash
    rsync -av --delete --exclude .git --exclude .github --exclude tests \
          --exclude tools --exclude wiki --exclude node_modules \
-         ./ root@coreelec:/storage/.kodi/addons/script.tinyppi/
+         ./ root@coreelec:/storage/.kodi/addons/script.bald.processinfo/
    ```
 
 2. Restart Kodi (`systemctl restart kodi`) — the service and its cached modules
@@ -41,14 +41,14 @@ add-on from `addon.xml`.
 3. Watch the log:
 
    ```bash
-   tail -f /storage/.kodi/temp/kodi.log | grep TinyPPI
+   tail -f /storage/.kodi/temp/kodi.log | grep BaldPI
    ```
 
 Useful switches while developing:
 
 | Switch | Where | Effect |
 |---|---|---|
-| `FORCE_DEBUG = True` | `resources/lib/core/log.py` | Writes TinyPPI's debug lines at INFO level, without enabling Kodi's debug log. |
+| `FORCE_DEBUG = True` | `resources/lib/core/log.py` | Writes BaldPI's debug lines at INFO level, without enabling Kodi's debug log. |
 | `_ALLOW_NON_COREELEC = True` | `resources/lib/ui/overlay.py` | Lets the overlay open on a non-CoreELEC Kodi (desktop testing). Never commit it. |
 
 ---
@@ -182,7 +182,7 @@ conditions, log and JSON-RPC handler before every test.
 
 ## The Kodi 22 suite
 
-`tests/kodi` runs TinyPPI in a real **Kodi 22** under **Xvfb** and checks it
+`tests/kodi` runs BaldPI in a real **Kodi 22** under **Xvfb** and checks it
 from outside — over JSON-RPC, over the dashboard's HTTP API, through a small
 helper add-on inside Kodi (settings, Home-window properties), and on
 screenshots.
@@ -250,7 +250,7 @@ description in `resources/lib/ui/dialog_layout.py`; the *Dialog* layout is
 maintained by hand.
 
 ```bash
-python3 tools/gen_dialog_skins.py   # writes script-tinyppi-dialog-bar.xml and -single.xml
+python3 tools/gen_dialog_skins.py   # writes script-baldpi-dialog-bar.xml and -single.xml
 python3 tools/gen_dialog_media.py   # draws media/dialog/arrow-left.png and arrow-right.png
 ```
 

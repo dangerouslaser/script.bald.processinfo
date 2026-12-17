@@ -1,6 +1,6 @@
 # IMAX Detection
 
-TinyPPI marks films whose home release carries **IMAX** material at an
+BaldPI marks films whose home release carries **IMAX** material at an
 expanded aspect ratio. The mark appears as:
 
 - the detail `(IMAX)` or `(IMAX Enhanced)` on the overlay's **Aspect ratio** row,
@@ -9,10 +9,10 @@ expanded aspect ratio. The mark appears as:
 - an IMAX badge on the [web dashboard](Web-Dashboard).
 
 The mark behind the aspect ratio follows the **picture**: it shows only
-[while the film plays one of its IMAX scenes](The-TinyPPI-Overlay#the-imax-mark-during-an-imax-scene)
+[while the film plays one of its IMAX scenes](The-BaldPI-Overlay#the-imax-mark-during-an-imax-scene)
 and gives way to the format's name (`Scope`, say) during the regular
 framing. That needs a known framing: a build that
-[measures the bars](The-TinyPPI-Overlay#measured-aspect-ratio) (the CoreELEC
+[measures the bars](The-BaldPI-Overlay#measured-aspect-ratio) (the CoreELEC
 canary builds), or bars declared by the Dolby Vision L5 metadata. Without
 either the mark stays for the whole runtime.
 
@@ -22,7 +22,7 @@ either the mark stays for the whole runtime.
 
 IMAX is not an aspect ratio. 1.78:1 is IMAX framing in *The Dark Knight* but
 ordinary framing in a TV production, and no single frame can tell them apart.
-TinyPPI therefore identifies the **film**, by one of:
+BaldPI therefore identifies the **film**, by one of:
 
 1. **A release name containing `IMAX`.** A file or folder called
    `Dune.Part.Two.2024.IMAX.2160p…` is recognised without being listed.
@@ -80,7 +80,7 @@ file instead; it is read **in addition** to the bundled one and survives
 updates:
 
 ```
-/storage/.kodi/userdata/addon_data/script.tinyppi/imax_titles.txt
+/storage/.kodi/userdata/addon_data/script.bald.processinfo/imax_titles.txt
 ```
 
 Format — one title per line, anything after `#` is a comment:

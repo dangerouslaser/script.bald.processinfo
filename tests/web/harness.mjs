@@ -73,7 +73,7 @@ export function page({ scripts = ["core.js"], routes = {}, token = "" } = {}) {
   };
   window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   window.HTMLDialogElement.prototype.close = function () { this.open = false; };
-  if (token) window.localStorage.setItem("tinyppi.token", token);
+  if (token) window.localStorage.setItem("baldpi.token", token);
   /* The scripts stand for ones met while the page is still being parsed, as
      in a browser.  jsdom has already finished parsing by now and says so
      ("interactive"), though DOMContentLoaded is still to come; until it does,

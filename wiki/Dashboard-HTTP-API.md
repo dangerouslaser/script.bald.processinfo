@@ -15,12 +15,12 @@ listens on IPv6 and IPv4, e.g. `http://[fd00::20]:8099`.
 
 ## Authentication
 
-Send the access token in the **`X-TinyPPI-Token`** header. Only the header
+Send the access token in the **`X-BaldPI-Token`** header. Only the header
 counts: a `token` query parameter is **ignored** since 2.15.1, because an
 address ends up in histories and logs.
 
 ```bash
-curl -H 'X-TinyPPI-Token: ABCD2345' http://192.168.1.20:8099/api/state
+curl -H 'X-BaldPI-Token: ABCD2345' http://192.168.1.20:8099/api/state
 ```
 
 A browser cannot send a header with an `EventSource` or an `<img>`, so the
@@ -59,7 +59,7 @@ Start-up information for the page. No token, no player state.
 
 ```json
 {
-  "name": "TinyPPI",
+  "name": "BaldPI",
   "version": "2.15.1",
   "auth_read": false,
   "control": true,
@@ -74,7 +74,7 @@ Start-up information for the page. No token, no player state.
 |---|---|
 | `auth_read` | Whether *this request* would need the token to read (setting, client beyond the home network, or untrusted host). |
 | `control` | **Allow VS10 switching from the dashboard**. |
-| `library` / `series` | Whether the film / series shelves are offered (each needs its setting **and** `control`), and with them a film's / an episode's or show's details (`/api/details`). The dashboard and the TinyPPI app hide a shelf that is off, and the overview's key to the details of a title on it. |
+| `library` / `series` | Whether the film / series shelves are offered (each needs its setting **and** `control`), and with them a film's / an episode's or show's details (`/api/details`). The dashboard and the BaldPI app hide a shelf that is off, and the overview's key to the details of a title on it. |
 | `interval_ms` | How often a watched snapshot is rebuilt (200 ms). |
 
 ### `GET /api/state`
@@ -147,7 +147,7 @@ A **delta frame** has the shape:
 Frames come at most five times a second, and only when something moved.
 
 ```bash
-curl -N -H 'X-TinyPPI-Token: ABCD2345' http://192.168.1.20:8099/api/stream
+curl -N -H 'X-BaldPI-Token: ABCD2345' http://192.168.1.20:8099/api/stream
 ```
 
 ### `GET /api/history`
@@ -295,12 +295,12 @@ use. Needs the token in the header and a JSON body (`{}`); works with
 **Allow VS10 switching** off.
 
 ```bash
-curl -i -X POST -H 'X-TinyPPI-Token: ABCD2345' -H 'Content-Type: application/json' \
+curl -i -X POST -H 'X-BaldPI-Token: ABCD2345' -H 'Content-Type: application/json' \
      -d '{}' http://192.168.1.20:8099/api/session
 ```
 
 The answer is `{"ok": true}` with
-`Set-Cookie: tinyppi_session=…; Path=/api/; HttpOnly; SameSite=Strict`. The
+`Set-Cookie: baldpi_session=…; Path=/api/; HttpOnly; SameSite=Strict`. The
 cookie is valid for the read routes only, ends with the browser session, and
 ends for everyone when the dashboard's server restarts (a new token
 included).
@@ -315,7 +315,7 @@ VS10 switching**.
 ### `POST /api/mode` — switch VS10
 
 ```bash
-curl -X POST -H 'X-TinyPPI-Token: ABCD2345' -H 'Content-Type: application/json' \
+curl -X POST -H 'X-BaldPI-Token: ABCD2345' -H 'Content-Type: application/json' \
      -d '{"mode": "hdr10"}' http://192.168.1.20:8099/api/mode
 ```
 
@@ -323,7 +323,7 @@ Accepted modes are exactly the dashboard's buttons: `original_sdr`, `hdr10`,
 `dv`, `original_hdr`, `sdr8`, `original_dv`. The call returns at once
 (`{"ok": true, "mode": "hdr10"}`); the switch runs in the background, and a
 newer request replaces one still waiting. For `sdr10` and `original_hlg` use
-`RunScript(script.tinyppi,run_mode,…)` (see
+`RunScript(script.bald.processinfo,run_mode,…)` (see
 [Launching and Keymaps](Launching-and-Keymaps)).
 
 ### `POST /api/command` — remote
@@ -346,7 +346,7 @@ Body: `{"action": "<action>", "value": <value>}`.
 | `subtitle_delay` | seconds, −60 … 60 | Set the subtitle offset, in Kodi's 100 ms steps; each step shows Kodi's own slider on the TV for a moment (there is no JSON-RPC method for it). One request moves at most 60 s; requests run one after another. |
 
 ```bash
-curl -X POST -H 'X-TinyPPI-Token: ABCD2345' -H 'Content-Type: application/json' \
+curl -X POST -H 'X-BaldPI-Token: ABCD2345' -H 'Content-Type: application/json' \
      -d '{"action": "seek", "value": 30}' http://192.168.1.20:8099/api/command
 ```
 

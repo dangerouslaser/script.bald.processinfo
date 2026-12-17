@@ -212,7 +212,7 @@ test("marking as watched or unwatched writes it with the token, then reads every
   answer(view, "unwatched");
   await settle();
   const sent = view.requests.find((request) => request.url === "/api/watched");
-  assert.equal(sent.init.headers["X-TinyPPI-Token"], "T0K3N");
+  assert.equal(sent.init.headers["X-BaldPI-Token"], "T0K3N");
   assert.equal(sent.init.headers["Content-Type"], "application/json");
   assert.deepEqual(reads(view), { library: 2, series: 2, continue: 2, episodes: 0 });
   assert.equal(view.$("detailsDialog").open, true);
@@ -471,7 +471,7 @@ test("a late details response cannot replace the newer title", async (t) => {
     if (String(url).includes("movieid=91")) await gate;
     return fetch(url, init);
   };
-  const first = view.window.TinyPPI.openDetails({ title: "Old", kind: "movie", id: 91 });
+  const first = view.window.BaldPI.openDetails({ title: "Old", kind: "movie", id: 91 });
   await view.window.showDetails({ title: "New", body: { movieid: 92 } }, true);
   release();
   await first;
@@ -481,7 +481,7 @@ test("a late details response cannot replace the newer title", async (t) => {
 test("a broadcast's details are drawn from the snapshot, asking the box nothing", async (t) => {
   const view = await open(t);
   const asked = view.requests.filter((request) => request.url.startsWith("/api/details")).length;
-  await view.window.TinyPPI.openSnapshotDetails({
+  await view.window.BaldPI.openSnapshotDetails({
     title: "Tagesschau", art: { poster: "p1" },
     media: { plot: "Die Nachrichten.", year: 2026, genres: ["News"],
              directors: ["Ann Regie"], cast: ["Jens Riewa", "Judith Rakers"], roles: ["Sprecher"],
@@ -506,7 +506,7 @@ test("a broadcast's details are drawn from the snapshot, asking the box nothing"
 
 test("a snapshot that names no cast, roles or pictures still draws its page", async (t) => {
   const view = await open(t);
-  await view.window.TinyPPI.openSnapshotDetails({ title: "Kanal 1", art: {}, media: { plot: "Live." } });
+  await view.window.BaldPI.openSnapshotDetails({ title: "Kanal 1", art: {}, media: { plot: "Live." } });
   await settle();
   assert.equal(view.$("detailsPlot").textContent, "Live.");
   assert.equal(view.$("detailsPoster").hidden, true);
@@ -551,7 +551,7 @@ test("the playing title's details close once it stops or another starts", async 
     return fetch(url, init);
   };
   await view.state({ ...heat, seq: 7, media: { item: { kind: "movie", id: 5 } } });
-  const reading = view.window.TinyPPI.openDetails({ title: "Ronin", kind: "movie", id: 5, playing: "movie:5" });
+  const reading = view.window.BaldPI.openDetails({ title: "Ronin", kind: "movie", id: 5, playing: "movie:5" });
   await view.state({ seq: 8, playing: false, control: true });
   release();
   await reading;

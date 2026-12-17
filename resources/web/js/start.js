@@ -79,8 +79,8 @@ function applyStrings(strings, hello) {
   filmTools.strings();
   cardsStrings();
   seriesTools.strings();
-  TinyPPI.panels.strings(strings);
-  TinyPPI.metadata.strings(strings);
+  BaldPI.panels.strings(strings);
+  BaldPI.metadata.strings(strings);
   $("vs10Title").textContent = strings.vs10;
   $("vs10OutLabel").textContent = strings.output;
   if (hello) {
@@ -92,4 +92,4 @@ function applyStrings(strings, hello) {
 /* The tab to open on: the one the address names, else the one this device
    was last left on, else what is playing. */
 selectTab(tabFromAddress() || storedTab() || "live");
-TinyPPI.boot({ onState: render, onStrings: applyStrings });
+BaldPI.boot({ onState: render, onStrings: applyStrings });

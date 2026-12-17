@@ -3,10 +3,10 @@
 ### What does "PPI" stand for?
 
 *Player Process Info* — Kodi's own name for its playback information overlay
-(the `Player process info` entry of the video OSD). TinyPPI is a compact,
+(the `Player process info` entry of the video OSD). BaldPI is a compact,
 richer replacement for it.
 
-### Does TinyPPI work on LibreELEC, Android, Windows or a PC?
+### Does BaldPI work on LibreELEC, Android, Windows or a PC?
 
 No. It requires **CoreELEC 22 or later** on **Amlogic** hardware: the
 readings come from the Amlogic driver and from the side-data InfoLabel only
@@ -17,7 +17,7 @@ CoreELEC 22 publishes. On anything else the add-on refuses to open its views.
 No. CoreELEC 22 introduced `Player.Process(video.sidedata)`, which every
 Dolby Vision and HDR reading depends on. Versions before 22 are rejected.
 
-### Does TinyPPI slow down playback?
+### Does BaldPI slow down playback?
 
 It is designed not to. The overlay reads each value once per 100 ms refresh and
 only writes window properties that changed; side data is parsed only when it
@@ -27,7 +27,7 @@ dashboard builds nothing while no page is connected.
 
 ### Why does my skin reload once after installing or switching skins?
 
-TinyPPI registers two font sizes in the skin's `Font.xml` and asks Kodi to
+BaldPI registers two font sizes in the skin's `Font.xml` and asks Kodi to
 reload the skin so they take effect. It happens once per skin (and again after
 a skin update replaces `Font.xml`).
 
@@ -38,24 +38,24 @@ No. The overlay is laid out for 1080i; skins with a `720p` folder are refused.
 ### Which key should I use?
 
 Anything free during fullscreen playback. A color button on the remote is a
-good choice. Use `NotifyAll(script.tinyppi,open_overlay)` for the fastest
+good choice. Use `NotifyAll(script.bald.processinfo,open_overlay)` for the fastest
 response — see [Launching and Keymaps](Launching-and-Keymaps).
 
 ### Can I open the overlay and the VS10 dialog from different keys?
 
-Yes. Map one key to `NotifyAll(script.tinyppi,open_overlay)` and another to
-`NotifyAll(script.tinyppi,open_dialog)` (or `RunScript(script.tinyppi,dialog)`).
-**Launch mode** only affects `RunAddon(script.tinyppi)`.
+Yes. Map one key to `NotifyAll(script.bald.processinfo,open_overlay)` and another to
+`NotifyAll(script.bald.processinfo,open_dialog)` (or `RunScript(script.bald.processinfo,dialog)`).
+**Launch mode** only affects `RunAddon(script.bald.processinfo)`.
 
 ### Why does the aspect ratio differ from what Kodi shows?
 
 Kodi reports the coded frame (a letterboxed 2.39:1 film in a 16:9 frame reads
-1.78). For Dolby Vision, TinyPPI uses the RPU's L5 active area to compute the
+1.78). For Dolby Vision, BaldPI uses the RPU's L5 active area to compute the
 ratio of the *visible* picture. Without L5 data it shows Kodi's value. On a
 CoreELEC build that can capture the video, and with **Measure the aspect
 ratio from the picture** turned on, the bars are measured from the
 picture instead, for every format (see
-[Measured aspect ratio](The-TinyPPI-Overlay#measured-aspect-ratio)).
+[Measured aspect ratio](The-BaldPI-Overlay#measured-aspect-ratio)).
 
 ### Why does the measured aspect ratio not change in a dark scene?
 
@@ -78,7 +78,7 @@ video, such as Hyperion. That is fixed, so the setting is now on by default.
 
 ### Why does a profile 7 FEL disc show profile 7 although CoreELEC converts it?
 
-The side data is captured before CoreELEC's own conversion, so TinyPPI shows
+The side data is captured before CoreELEC's own conversion, so BaldPI shows
 the stream as the file carries it. The `converted` flag in the metadata view's
 **Stream** section tells you a conversion happened.
 
@@ -91,7 +91,7 @@ profiles are 10-bit, SDR 8-bit.
 
 Both are Dolby Vision enhancement layers on profile 7 discs. A **FEL** (full
 enhancement layer) carries real picture data that extends the base layer to 12
-bit; a **MEL** (minimal enhancement layer) carries next to nothing. TinyPPI
+bit; a **MEL** (minimal enhancement layer) carries next to nothing. BaldPI
 colors the tag green (FEL) or orange (MEL) by default.
 
 ### Why are there no VS10 modes for HDR10+ or HLG?
@@ -102,7 +102,7 @@ metadata. See [VS10 Output Modes](VS10-Output-Modes#which-modes-are-offered).
 
 ### Why does switching HDR10 → Dolby Vision briefly go to SDR?
 
-The driver cannot switch directly between those outputs. TinyPPI performs two
+The driver cannot switch directly between those outputs. BaldPI performs two
 complete switches through SDR, as you would by hand.
 
 ### Does the web dashboard need internet access?
@@ -142,16 +142,16 @@ marks) act on the box, and all of them need the token.
 
 ### Where can I report wrong IMAX entries or add titles?
 
-Add your own to `addon_data/script.tinyppi/imax_titles.txt`; propose general
+Add your own to `addon_data/script.bald.processinfo/imax_titles.txt`; propose general
 additions as an issue or pull request. See [IMAX Detection](IMAX-Detection).
 
-### In which languages is TinyPPI available?
+### In which languages is BaldPI available?
 
 English, German, Arabic, Hungarian and Simplified Chinese. The dashboard uses
 the same strings. Want to add one? See [Translations](Translations).
 
-### Can I fork TinyPPI?
+### Can I fork BaldPI?
 
 Yes — the code is AGPL-3.0-or-later. A fork needs its own name and artwork,
-because the TinyPPI name, logo and artwork are not covered by the code license.
+because the BaldPI name, logo and artwork are not covered by the code license.
 See [License and Credits](License-and-Credits).
